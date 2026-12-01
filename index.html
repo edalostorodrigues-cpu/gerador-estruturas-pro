@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ED branding Digital — Estúdio Visual & Chat IA</title>
+    <title>ED branding Digital — Estúdio Criativo, Legendas & Chat IA</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -13,9 +13,9 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .header {
-            background: #0f172a;
+            background: rgba(15, 23, 42, 0.95);
             border-bottom: 1px solid #1e293b;
-            padding: 14px 20px;
+            padding: 14px 22px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -23,46 +23,48 @@
             gap: 12px;
         }
         .brand-badge {
-            background: #34d399;
+            background: linear-gradient(135deg, #34d399, #10b981);
             color: #020617;
             font-weight: 900;
-            padding: 4px 9px;
-            border-radius: 6px;
+            padding: 5px 10px;
+            border-radius: 8px;
             font-size: 13px;
+            letter-spacing: 0.03em;
         }
         .pill {
             background: #1e293b;
             border: 1px solid #334155;
             color: #6ee7b7;
-            padding: 4px 12px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
         }
         .wrap {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 0 auto;
             padding: 20px;
         }
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: 360px minmax(0, 1fr) 390px;
             gap: 20px;
             align-items: start;
         }
-        @media (max-width: 1024px) {
+        @media (max-width: 1180px) {
             .grid-3 { grid-template-columns: 1fr; }
         }
         .card {
             background: #0f172a;
             border: 1px solid #1e293b;
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
         }
-        .card-green {
+        .card-ai {
             border-color: rgba(52, 211, 153, 0.45);
         }
         .box {
@@ -76,6 +78,7 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
+            letter-spacing: 0.04em;
             color: #cbd5e1;
             margin-bottom: 5px;
         }
@@ -85,11 +88,15 @@
             color: #f8fafc;
             border: 1px solid #334155;
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 8px 11px;
             font-size: 13px;
         }
+        .inp:focus, .sel:focus {
+            outline: none;
+            border-color: #34d399;
+        }
         .btn-go {
-            background: #34d399;
+            background: linear-gradient(135deg, #34d399, #10b981);
             color: #020617;
             font-weight: 800;
             border: none;
@@ -98,7 +105,7 @@
             font-size: 12px;
             cursor: pointer;
         }
-        .btn-go:hover { background: #6ee7b7; }
+        .btn-go:hover { filter: brightness(1.06); }
         .btn-sub {
             background: #1e293b;
             color: #e2e8f0;
@@ -120,6 +127,18 @@
             outline: 3px solid #ffffff;
             outline-offset: 2px;
         }
+        .legenda-box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            max-height: 210px;
+            overflow-y: auto;
+        }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -128,7 +147,7 @@
 <header class="header">
     <div style="display:flex;align-items:center;gap:10px;">
         <span class="brand-badge">ED</span>
-        <span style="font-weight:700;font-size:18px;">branding <span style="color:#34d399;">Digital</span></span>
+        <span style="font-weight:800;font-size:18px;letter-spacing:-0.01em;">branding <span style="color:#34d399;">Digital</span></span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <span id="badge-dimensao" class="pill">1080 × 1350 px</span>
@@ -139,19 +158,19 @@
 <main class="wrap">
     <div class="grid-3">
 
-        <!-- 1. REFERÊNCIAS -->
+        <!-- COLUNA 1: REFERÊNCIAS FIXAS -->
         <section class="card">
             <div>
-                <h1 style="margin:0;font-size:18px;color:#fff;">1. Referências</h1>
-                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Base fixa da ED branding Digital para montar suas artes.</p>
+                <h1 style="margin:0;font-size:17px;color:#fff;">1. Referências da Marca</h1>
+                <p style="margin:3px 0 0;font-size:12px;color:#94a3b8;">Identidade base usada pela IA para criar arte e legenda.</p>
             </div>
 
             <div>
                 <label class="lbl" style="color:#6ee7b7;">Formato</label>
                 <select id="formato-arte" class="sel">
                     <option value="feed_4_5">Feed Instagram — Sem corte (1080 × 1350 • 4:5)</option>
-                    <option value="story_9_16">Story / Reels — Tela cheia (1080 × 1920 • 9:16)</option>
-                    <option value="whats_quadrado">WhatsApp / Quadrado (1080 × 1080 • 1:1)</option>
+                    <option value="story_9_16">Story / Reels — Vertical (1080 × 1920 • 9:16)</option>
+                    <option value="whats_quadrado">Quadrado / WhatsApp (1080 × 1080 • 1:1)</option>
                     <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
                 </select>
             </div>
@@ -190,7 +209,7 @@
                         <button type="button" id="btn-manual" onclick="setModo('manual')" class="btn-sub" style="padding:4px 9px;font-size:11px;">Manual</button>
                     </div>
                 </div>
-                <p id="txt-modo" style="margin:0;font-size:11px;color:#6ee7b7;">IA Auto: organiza automaticamente conforme o formato.</p>
+                <p id="txt-modo" style="margin:0;font-size:11px;color:#6ee7b7;">IA Auto: organiza o layout automaticamente.</p>
 
                 <div id="box-manual" class="hidden" style="border-top:1px solid #1e293b;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                     <div>
@@ -231,59 +250,91 @@
                     <input type="text" id="marca-arroba" value="@edbrandingdigital" class="inp">
                 </div>
             </div>
-        </section>
 
-        <!-- 2. CONVERSA COM A IA -->
-        <section class="card card-green">
-            <div style="border-bottom:1px solid #1e293b;padding-bottom:10px;">
-                <h2 style="margin:0;font-size:16px;color:#fff;">2. Conversa com a IA</h2>
-                <p style="margin:3px 0 0;font-size:11px;color:#94a3b8;">Escreva o que quer montar ou anexe uma foto de referência.</p>
-            </div>
-
-            <div id="chat-box" class="box" style="height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:12px;">
-                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;line-height:1.5;">
-                    <strong style="color:#34d399;">ED branding Digital IA:</strong> Olá! O que vamos montar hoje? Escreva o tema/texto do post ou clique no clipe 📎 para enviar uma foto de inspiração.
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                    <label class="lbl">WhatsApp</label>
+                    <input type="text" id="marca-whats" value="51986151241" class="inp">
+                </div>
+                <div>
+                    <label class="lbl">Tom</label>
+                    <select id="marca-tom" class="sel">
+                        <option value="Profissional e direto">Profissional</option>
+                        <option value="Próximo e humano">Humano</option>
+                        <option value="Autoridade e estratégico">Estratégico</option>
+                        <option value="Comercial e persuasivo">Comercial</option>
+                    </select>
                 </div>
             </div>
-
-            <div id="anexo-box" class="box hidden" style="display:flex;justify-content:space-between;align-items:center;padding:8px;">
-                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                    <img id="anexo-thumb" src="" alt="Ref" style="width:36px;height:36px;object-fit:cover;border-radius:6px;">
-                    <span id="anexo-nome" style="font-size:11px;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-                </div>
-                <button type="button" onclick="limparAnexo()" style="background:none;border:none;color:#fb7185;cursor:pointer;">✕</button>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button type="button" onclick="usarAtalho('Post com 3 dicas práticas de marketing no Instagram')" class="btn-sub">3 dicas</button>
-                <button type="button" onclick="usarAtalho('Chamada comercial para conquistar novos clientes')" class="btn-sub">Chamada comercial</button>
-                <button type="button" onclick="usarAtalho('Adapta para Story vertical')" class="btn-sub" style="color:#6ee7b7;">Story</button>
-            </div>
-
-            <form id="form-chat" style="display:flex;gap:8px;align-items:center;">
-                <label title="Anexar foto de referência" class="btn-sub" style="padding:9px 11px;font-size:14px;cursor:pointer;">
-                    📎
-                    <input type="file" id="input-ref" accept="image/*" class="hidden">
-                </label>
-                <input type="text" id="chat-input" placeholder="Ex: cria um post sobre gestão de redes sociais..." class="inp" style="flex:1;">
-                <button type="submit" id="btn-criar" class="btn-go">Criar</button>
-            </form>
         </section>
 
-        <!-- 3. ARTE GERADA + HISTÓRICO -->
+        <!-- COLUNA 2: ARTE PROFISSIONAL + LEGENDA PRONTA -->
+        <section class="card" style="gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+                <div>
+                    <h2 style="margin:0;font-size:17px;color:#fff;">2. Arte Profissional & Legenda</h2>
+                    <p id="desc-formato" style="margin:2px 0 0;font-size:11px;color:#6ee7b7;">Feed 4:5 — sem corte na grade</p>
+                </div>
+                <button type="button" onclick="baixarPNG()" class="btn-go">Baixar PNG</button>
+            </div>
+
+            <div class="box" style="display:flex;flex-direction:column;align-items:center;padding:14px;">
+                <canvas id="canvas-arte" style="max-width:100%;max-height:360px;height:auto;border-radius:12px;box-shadow:0 16px 32px rgba(0,0,0,0.45);"></canvas>
+            </div>
+
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span class="lbl" style="margin:0;color:#6ee7b7;">Texto da Publicação (Legenda Pronta)</span>
+                    <button type="button" id="btn-copiar-legenda" onclick="copiarLegenda()" class="btn-sub">Copiar Legenda</button>
+                </div>
+                <div id="legenda-post" class="legenda-box"></div>
+            </div>
+        </section>
+
+        <!-- COLUNA 3: CONVERSA INTERATIVA COM A IA + HISTÓRICO -->
         <section style="display:flex;flex-direction:column;gap:16px;">
-            <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
+            <div class="card card-ai">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px;">
                     <div>
-                        <h2 style="margin:0;font-size:16px;color:#fff;">3. Arte Gerada</h2>
-                        <p id="desc-formato" style="margin:2px 0 0;font-size:11px;color:#6ee7b7;">Feed 4:5 — sem corte</p>
+                        <h2 style="margin:0;font-size:16px;color:#fff;">3. Conversa com a IA</h2>
+                        <p id="status-ia" style="margin:2px 0 0;font-size:11px;color:#94a3b8;">Interaja, peça ideias ou mande uma foto de referência</p>
                     </div>
-                    <button type="button" onclick="baixarPNG()" class="btn-go">Baixar PNG</button>
+                    <button type="button" onclick="toggleApi()" style="background:none;border:none;color:#6ee7b7;font-size:11px;text-decoration:underline;cursor:pointer;">Chave Gemini</button>
                 </div>
 
-                <div class="box" style="display:flex;flex-direction:column;align-items:center;">
-                    <canvas id="canvas-arte" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;background:#0f172a;"></canvas>
+                <div id="box-api" class="box hidden">
+                    <label class="lbl">Chave API Google AI Studio (opcional)</label>
+                    <input type="password" id="gemini-key" placeholder="AIzaSy..." class="inp">
                 </div>
+
+                <div id="chat-box" class="box" style="height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;font-size:12px;">
+                    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;line-height:1.5;">
+                        <strong style="color:#34d399;">ED branding Digital IA:</strong> Oi! Vamos criar um post forte para a <strong>ED branding Digital</strong>? Me diga sobre o que você quer falar, o objetivo do post ou envie uma foto de inspiração no clipe 📎 — eu monto a arte e escrevo a legenda completa!
+                    </div>
+                </div>
+
+                <div id="anexo-box" class="box hidden" style="display:flex;justify-content:space-between;align-items:center;padding:8px;">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                        <img id="anexo-thumb" src="" alt="Ref" style="width:36px;height:36px;object-fit:cover;border-radius:6px;">
+                        <span id="anexo-nome" style="font-size:11px;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+                    </div>
+                    <button type="button" onclick="limparAnexo()" style="background:none;border:none;color:#fb7185;cursor:pointer;">✕</button>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" onclick="usarAtalho('Cria um post apresentando a ED branding Digital e como ajudamos marcas a se posicionarem no Instagram')" class="btn-sub">Sobre a marca</button>
+                    <button type="button" onclick="usarAtalho('Cria um post com 3 erros que fazem perfis não gerarem clientes no Instagram')" class="btn-sub">3 erros no Insta</button>
+                    <button type="button" onclick="usarAtalho('Cria uma chamada comercial convidando para falar no WhatsApp')" class="btn-sub" style="color:#6ee7b7;">Chamada WhatsApp</button>
+                </div>
+
+                <form id="form-chat" style="display:flex;gap:8px;align-items:center;">
+                    <label title="Anexar foto de referência" class="btn-sub" style="padding:9px 11px;font-size:14px;cursor:pointer;">
+                        📎
+                        <input type="file" id="input-ref" accept="image/*" class="hidden">
+                    </label>
+                    <input type="text" id="chat-input" placeholder="Converse com a IA sobre o post..." class="inp" style="flex:1;">
+                    <button type="submit" class="btn-go">Enviar</button>
+                </form>
             </div>
 
             <div class="card">
@@ -291,7 +342,7 @@
                     <h2 style="margin:0;font-size:14px;color:#fff;">4. Histórico</h2>
                     <span id="hist-count" style="background:#1e293b;padding:2px 8px;border-radius:999px;font-size:11px;">0</span>
                 </div>
-                <div id="hist-lista" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+                <div id="hist-lista" style="max-height:155px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
             </div>
         </section>
 
@@ -300,25 +351,39 @@
 
 <script>
 (function() {
-    const KEY = 'ed_branding_digital_hist_v2';
+    const KEY = 'ed_branding_digital_pro_v1';
     let modo = 'auto';
     let logoImg = null;
     let logoUrl = '';
     let refUrl = '';
-    let arte = {
+    let refBase64 = '';
+    let refMime = '';
+
+    let postAtual = {
         tag: 'ED BRANDING DIGITAL',
-        titulo: 'Post pronto para sua marca',
-        subtitulo: 'Digite o que deseja criar no chat ao lado e clique em Criar.'
+        titulo: 'Sua marca com presença visual que gera autoridade e clientes',
+        subtitulo: 'Estratégia, design e comunicação alinhados para transformar seguidores em oportunidades reais.',
+        legenda: ''
     };
 
     const FUNDOS = ['#0f172a', '#020617', '#1e1b4b', '#172554', '#064e3b', '#3f1d2e', '#27272a', '#ffffff'];
     const DESTAQUES = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#fb923c', '#22c55e', '#0f172a'];
     const FORMATOS = {
-        feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem corte' },
-        story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16' },
+        feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem corte na grade' },
+        story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16 — área central segura' },
         whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Quadrado / WhatsApp 1:1' },
         perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil 1:1' }
     };
+
+    function montarLegendaPadrao() {
+        const marca = (document.getElementById('marca-nome').value || 'ED branding Digital').trim();
+        const arroba = (document.getElementById('marca-arroba').value || '@edbrandingdigital').trim();
+        const whats = (document.getElementById('marca-whats').value || '').trim();
+        const cta = whats ? `Chame a ${marca} no WhatsApp (${whats}) ou mande mensagem para ${arroba}.` : `Fale com a ${marca} em ${arroba}.`;
+
+        postAtual.legenda = `${postAtual.titulo}\n\n${postAtual.subtitulo}\n\nQuando a imagem e a mensagem trabalham juntas, o público entende o valor da sua marca em poucos segundos.\n\n👉 ${cta}\n\n#EDBrandingDigital #MarketingDigital #PosicionamentoDeMarca #InstagramParaNegocios #Branding`;
+        document.getElementById('legenda-post').textContent = postAtual.legenda;
+    }
 
     function montarCores() {
         document.getElementById('paleta-fundo').innerHTML = FUNDOS.map(h =>
@@ -342,6 +407,10 @@
         });
     }
 
+    window.toggleApi = function() {
+        document.getElementById('box-api').classList.toggle('hidden');
+    };
+
     window.setModo = function(novo) {
         modo = novo;
         const isMan = modo === 'manual';
@@ -351,7 +420,7 @@
         document.getElementById('badge-modo').textContent = isMan ? 'Posição: Manual' : 'Posição: IA Automático';
         document.getElementById('txt-modo').textContent = isMan
             ? 'Manual ativo: escolha a posição e o tamanho do logo.'
-            : 'IA Auto: organiza automaticamente conforme o formato.';
+            : 'IA Auto: organiza o layout automaticamente.';
         desenhar();
     };
 
@@ -364,6 +433,8 @@
 
     window.limparAnexo = function() {
         refUrl = '';
+        refBase64 = '';
+        refMime = '';
         document.getElementById('input-ref').value = '';
         document.getElementById('anexo-box').classList.add('hidden');
     };
@@ -387,6 +458,8 @@
         const r = new FileReader();
         r.onload = (ev) => {
             refUrl = ev.target.result;
+            refMime = f.type || 'image/jpeg';
+            refBase64 = refUrl.split(',')[1] || '';
             document.getElementById('anexo-thumb').src = refUrl;
             document.getElementById('anexo-nome').textContent = f.name;
             document.getElementById('anexo-box').classList.remove('hidden');
@@ -394,9 +467,15 @@
         r.readAsDataURL(f);
     });
 
-    ['formato-arte', 'cor-primaria', 'cor-destaque', 'logo-posicao', 'logo-tamanho', 'marca-nome', 'marca-arroba'].forEach(id => {
-        document.getElementById(id).addEventListener('input', desenhar);
-        document.getElementById(id).addEventListener('change', desenhar);
+    ['formato-arte', 'cor-primaria', 'cor-destaque', 'logo-posicao', 'logo-tamanho', 'marca-nome', 'marca-arroba', 'marca-whats', 'marca-tom'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+            montarLegendaPadrao();
+            desenhar();
+        });
+        document.getElementById(id).addEventListener('change', () => {
+            montarLegendaPadrao();
+            desenhar();
+        });
     });
 
     function corClara(hex) {
@@ -443,6 +522,7 @@
             const destaque = document.getElementById('cor-destaque').value;
             const marca = (document.getElementById('marca-nome').value || 'ED branding Digital').trim();
             const arroba = (document.getElementById('marca-arroba').value || '@edbrandingdigital').trim();
+            const whats = (document.getElementById('marca-whats').value || '').trim();
 
             document.getElementById('amostra-fundo').style.background = fundo;
             document.getElementById('amostra-destaque').style.background = destaque;
@@ -455,84 +535,181 @@
             const txtMain = claro ? '#0f172a' : '#ffffff';
             const txtSub = claro ? '#334155' : '#cbd5e1';
 
+            // Fundo em degradê rico
             const grad = ctx.createLinearGradient(0, 0, W, H);
             grad.addColorStop(0, fundo);
             grad.addColorStop(1, claro ? '#e2e8f0' : '#020617');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
+            // Halos decorativos suaves na cor de destaque
+            ctx.save();
+            ctx.globalAlpha = claro ? 0.14 : 0.18;
             ctx.fillStyle = destaque;
-            ctx.fillRect(0, 0, W, 18);
+            ctx.beginPath();
+            ctx.arc(W * 0.88, H * 0.14, W * 0.34, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(W * 0.12, H * 0.86, W * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Faixa superior de assinatura
+            ctx.fillStyle = destaque;
+            ctx.fillRect(0, 0, W, 14);
 
             const isVert = H > W;
-            const pad = Math.round(W * 0.08);
-            const pos = modo === 'manual'
-                ? document.getElementById('logo-posicao').value
-                : (isVert ? 'centro' : 'topo_esq');
-            const tamMap = { pequeno: 0.75, medio: 1, grande: 1.25 };
-            const escala = modo === 'manual' ? (tamMap[document.getElementById('logo-tamanho').value] || 1) : 1;
+            const isAvatar = fmtKey === 'perfil_avatar';
+            const pad = Math.round(W * 0.085);
 
-            let align = 'left', anchorX = pad;
-            if (pos === 'centro') { align = 'center'; anchorX = W / 2; }
-            else if (pos === 'topo_dir') { align = 'right'; anchorX = W - pad; }
+            // Moldura interna sutil para posts
+            if (!isAvatar) {
+                ctx.save();
+                ctx.strokeStyle = claro ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.12)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(pad * 0.55, pad * 0.55, W - pad * 1.1, H - pad * 1.1, 28);
+                ctx.stroke();
+                ctx.restore();
+            }
 
-            let y = pos === 'centro' ? Math.round(H * 0.24) : (pad + (isVert ? 90 : 25));
-
-            const drawLogo = (yPos, al) => {
+            if (isAvatar) {
+                ctx.textAlign = 'center';
+                let yAv = H * 0.24;
                 if (logoImg) {
-                    const maxW = 240 * escala, maxH = 110 * escala;
-                    const r = Math.min(maxW / logoImg.width, maxH / logoImg.height);
+                    const maxD = 260;
+                    const r = Math.min(maxD / logoImg.width, maxD / logoImg.height);
                     const lw = logoImg.width * r, lh = logoImg.height * r;
-                    let dx = pad;
-                    if (al === 'center') dx = (W - lw) / 2;
-                    if (al === 'right') dx = W - pad - lw;
-                    ctx.drawImage(logoImg, dx, yPos, lw, lh);
-                    return lh + 30;
+                    ctx.drawImage(logoImg, (W - lw) / 2, yAv, lw, lh);
+                    yAv += lh + 48;
+                } else {
+                    ctx.fillStyle = destaque;
+                    ctx.beginPath();
+                    ctx.arc(W / 2, yAv + 96, 96, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = corClara(destaque) ? '#0f172a' : '#ffffff';
+                    ctx.font = 'bold 64px sans-serif';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('ED', W / 2, yAv + 96);
+                    yAv += 232;
                 }
-                const s = 80 * escala;
-                let dx = pad;
-                if (al === 'center') dx = (W - s) / 2;
-                if (al === 'right') dx = W - pad - s;
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = txtMain;
+                ctx.font = 'bold 54px sans-serif';
+                ctx.fillText(marca, W / 2, yAv);
+                ctx.fillStyle = destaque;
+                ctx.font = '600 28px sans-serif';
+                ctx.fillText(arroba, W / 2, yAv + 70);
+                ctx.textAlign = 'left';
+            } else {
+                const pos = modo === 'manual'
+                    ? document.getElementById('logo-posicao').value
+                    : (isVert ? 'centro' : 'topo_esq');
+                const tamMap = { pequeno: 0.78, medio: 1, grande: 1.25 };
+                const escala = modo === 'manual' ? (tamMap[document.getElementById('logo-tamanho').value] || 1) : 1;
+
+                let align = 'left', anchorX = pad;
+                if (pos === 'centro') { align = 'center'; anchorX = W / 2; }
+                else if (pos === 'topo_dir') { align = 'right'; anchorX = W - pad; }
+
+                let y = pos === 'centro' ? Math.round(H * 0.23) : (pad + (isVert ? 85 : 22));
+
+                const drawLogo = (yPos, al) => {
+                    if (logoImg) {
+                        const maxW = 240 * escala, maxH = 115 * escala;
+                        const r = Math.min(maxW / logoImg.width, maxH / logoImg.height);
+                        const lw = logoImg.width * r, lh = logoImg.height * r;
+                        let dx = pad;
+                        if (al === 'center') dx = (W - lw) / 2;
+                        if (al === 'right') dx = W - pad - lw;
+                        ctx.drawImage(logoImg, dx, yPos, lw, lh);
+                        return lh + 34;
+                    }
+                    const s = 76 * escala;
+                    let dx = pad;
+                    if (al === 'center') dx = (W - s) / 2;
+                    if (al === 'right') dx = W - pad - s;
+                    ctx.fillStyle = destaque;
+                    ctx.beginPath();
+                    ctx.roundRect(dx, yPos, s, s, 16);
+                    ctx.fill();
+                    ctx.fillStyle = corClara(destaque) ? '#0f172a' : '#ffffff';
+                    ctx.font = `bold ${Math.round(32 * escala)}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('ED', dx + s / 2, yPos + s / 2);
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'top';
+                    return s + 30;
+                };
+
+                if (pos !== 'rodape') y += drawLogo(y, align);
+
+                // Badge/pill de categoria
+                const badgeTxt = `${marca.toUpperCase()} • ${postAtual.tag}`;
+                ctx.textBaseline = 'top';
+                ctx.font = 'bold 22px sans-serif';
+                const bw = ctx.measureText(badgeTxt).width + 36;
+                let bx = pad;
+                if (align === 'center') bx = (W - bw) / 2;
+                if (align === 'right') bx = W - pad - bw;
+
+                ctx.save();
+                ctx.globalAlpha = 0.16;
                 ctx.fillStyle = destaque;
                 ctx.beginPath();
-                ctx.roundRect(dx, yPos, s, s, 16);
+                ctx.roundRect(bx, y, bw, 42, 999);
                 ctx.fill();
-                ctx.fillStyle = corClara(destaque) ? '#0f172a' : '#ffffff';
-                ctx.font = `bold ${Math.round(34 * escala)}px sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('ED', dx + s / 2, yPos + s / 2);
+                ctx.restore();
+
+                ctx.fillStyle = destaque;
+                ctx.textAlign = align;
+                ctx.fillText(badgeTxt, anchorX, y + 10);
+                y += 64;
+
+                // Título principal com forte hierarquia
+                ctx.fillStyle = txtMain;
+                ctx.font = `800 ${isVert ? 58 : 52}px sans-serif`;
+                y = escreverLinhas(ctx, postAtual.titulo, anchorX, y, W - pad * 2, isVert ? 74 : 66, align) + 18;
+
+                // Linha de acento
+                let lx = pad;
+                if (align === 'center') lx = (W - 96) / 2;
+                if (align === 'right') lx = W - pad - 96;
+                ctx.fillStyle = destaque;
+                ctx.beginPath();
+                ctx.roundRect(lx, y, 96, 6, 4);
+                ctx.fill();
+                y += 28;
+
+                // Subtítulo editorial
+                ctx.fillStyle = txtSub;
+                ctx.font = `500 ${isVert ? 32 : 29}px sans-serif`;
+                escreverLinhas(ctx, postAtual.subtitulo, anchorX, y, W - pad * 2, isVert ? 46 : 42, align);
+
+                if (pos === 'rodape') drawLogo(H - pad - (isVert ? 215 : 160), 'left');
+
+                // Rodapé limpo com assinatura e contato
+                const fy = H - pad - (isVert ? 76 : 24);
+                ctx.save();
+                ctx.strokeStyle = claro ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(pad, fy - 20);
+                ctx.lineTo(W - pad, fy - 20);
+                ctx.stroke();
+                ctx.restore();
+
                 ctx.textAlign = 'left';
-                ctx.textBaseline = 'top';
-                return s + 28;
-            };
+                ctx.fillStyle = txtSub;
+                ctx.font = '600 25px sans-serif';
+                ctx.fillText(arroba, pad, fy);
 
-            if (pos !== 'rodape') y += drawLogo(y, align);
-
-            ctx.textBaseline = 'top';
-            ctx.fillStyle = destaque;
-            ctx.font = 'bold 24px sans-serif';
-            ctx.textAlign = align;
-            ctx.fillText(`${marca.toUpperCase()} • ${arte.tag}`, anchorX, y);
-            y += 42;
-
-            ctx.fillStyle = txtMain;
-            ctx.font = `bold ${isVert ? 52 : 48}px sans-serif`;
-            y = escreverLinhas(ctx, arte.titulo, anchorX, y, W - pad * 2, isVert ? 66 : 60, align) + 14;
-
-            ctx.fillStyle = txtSub;
-            ctx.font = `500 ${isVert ? 30 : 28}px sans-serif`;
-            escreverLinhas(ctx, arte.subtitulo, anchorX, y, W - pad * 2, isVert ? 42 : 38, align);
-
-            if (pos === 'rodape') drawLogo(H - pad - (isVert ? 210 : 155), 'left');
-
-            const fy = H - pad - (isVert ? 80 : 25);
-            ctx.textAlign = 'left';
-            ctx.fillStyle = txtSub;
-            ctx.font = '600 24px sans-serif';
-            ctx.fillText(arroba, pad, fy);
-            ctx.fillStyle = destaque;
-            ctx.fillText(fmt.badge, W - pad - ctx.measureText(fmt.badge).width, fy);
+                const dirTxt = whats ? `WhatsApp ${whats}` : fmt.badge;
+                ctx.fillStyle = destaque;
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillText(dirTxt, W - pad - ctx.measureText(dirTxt).width, fy);
+            }
         } catch (err) {
             console.error(err);
         }
@@ -551,11 +728,11 @@
         box.scrollTop = box.scrollHeight;
     }
 
-    function executarCriacao(textoUsuario, fotoEnviada) {
-        const limpo = textoUsuario.trim() || 'Criação inspirada na foto de referência';
-        addMsg('Você', limpo, fotoEnviada);
+    async function executarConversa(textoUsuario, fotoEnviada, b64, mime) {
+        const msg = (textoUsuario || '').trim() || 'Crie um post estratégico inspirado na foto de referência.';
+        addMsg('Você', msg, fotoEnviada);
 
-        const low = limpo.toLowerCase();
+        const low = msg.toLowerCase();
         if (low.includes('story')) document.getElementById('formato-arte').value = 'story_9_16';
         else if (low.includes('4:5') || low.includes('feed')) document.getElementById('formato-arte').value = 'feed_4_5';
         else if (low.includes('perfil')) document.getElementById('formato-arte').value = 'perfil_avatar';
@@ -566,41 +743,122 @@
         } else if (low.includes('rodape') || low.includes('rodapé')) {
             window.setModo('manual');
             document.getElementById('logo-posicao').value = 'rodape';
+        } else if (low.includes('automátic') || low.includes('automatic')) {
+            window.setModo('auto');
         }
 
-        const marca = document.getElementById('marca-nome').value || 'ED branding Digital';
-        const tema = limpo.replace(/^(cria|faz|faça|gera|monta|quero)\s+(um|uma)?\s*(post|arte|story)?\s*(sobre|de|para)?\s*/i, '').trim() || 'Posicionamento digital';
+        const marca = (document.getElementById('marca-nome').value || 'ED branding Digital').trim();
+        const arroba = (document.getElementById('marca-arroba').value || '@edbrandingdigital').trim();
+        const whats = (document.getElementById('marca-whats').value || '').trim();
+        const tom = document.getElementById('marca-tom').value;
+        const apiKey = document.getElementById('gemini-key').value.trim();
 
-        arte = {
-            tag: fotoEnviada ? 'REFERÊNCIA APLICADA' : 'ED BRANDING DIGITAL',
-            titulo: tema.charAt(0).toUpperCase() + tema.slice(1),
-            subtitulo: fotoEnviada
-                ? `Estilo inspirado na foto enviada, adaptado para ${marca}.`
-                : `Conteúdo estratégico montado para ${marca} gerar resultado.`
-        };
+        document.getElementById('status-ia').textContent = 'IA elaborando arte e legenda...';
 
+        // Se o usuário tiver chave Gemini, usa o modelo real para conversar, ler foto e redigir legenda
+        if (apiKey) {
+            try {
+                const parts = [{
+                    text: `Você é um estrategista de marca e diretor de arte trabalhando para "${marca}" (${arroba}, WhatsApp: ${whats || 'não informado'}, tom: ${tom}).
+Conversa/pedido do usuário: "${msg}".
+${b64 ? 'O usuário anexou uma imagem de referência/inspiração.' : ''}
+Responda APENAS em JSON válido (sem blocos de código) neste formato:
+{
+  "tag": "rótulo curto em maiúsculas (ex: POSICIONAMENTO, 3 DICAS, OFERTA)",
+  "titulo": "título principal forte e bem escrito para a imagem (até 10 palavras)",
+  "subtitulo": "texto de apoio claro e elegante para a imagem (até 18 palavras)",
+  "legenda": "legenda completa pronta para Instagram com gancho, desenvolvimento, chamada para ação e hashtags",
+  "resposta_chat": "resposta conversacional amigável explicando o que criou e perguntando como quer evoluir"
+}`
+                }];
+                if (b64) parts.push({ inline_data: { mime_type: mime, data: b64 } });
+
+                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts }] })
+                });
+                const data = await resp.json();
+                const bruto = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim().replace(/^```json\s*|\s*```$/g, '');
+                const parsed = JSON.parse(bruto);
+
+                if (parsed.tag) postAtual.tag = parsed.tag;
+                if (parsed.titulo) postAtual.titulo = parsed.titulo;
+                if (parsed.subtitulo) postAtual.subtitulo = parsed.subtitulo;
+                if (parsed.legenda) {
+                    postAtual.legenda = parsed.legenda;
+                    document.getElementById('legenda-post').textContent = postAtual.legenda;
+                } else {
+                    montarLegendaPadrao();
+                }
+
+                desenhar();
+                salvarHistorico();
+                document.getElementById('status-ia').textContent = 'Pronto • Arte e legenda atualizadas';
+                addMsg('ED branding Digital IA', parsed.resposta_chat || 'Montei a arte e escrevi a legenda completa ao lado! Quer ajustar algum ponto?');
+                return;
+            } catch (e) {
+                console.warn('Fallback local ativado:', e);
+            }
+        }
+
+        // Redator estratégico local inteligente (sempre entrega texto limpo, sem erro de digitação)
+        if (/^(oi|olá|ola|bom dia|boa tarde|boa noite|tudo bem)\b/i.test(msg) && !fotoEnviada) {
+            document.getElementById('status-ia').textContent = 'Online • Aguardando seu briefing';
+            addMsg('ED branding Digital IA', `Tudo ótimo por aqui! Já estou com a identidade da <strong>${marca}</strong> pronta. Qual assunto você quer transformar em post hoje — apresentação da marca, dicas práticas, bastidores ou oferta?`);
+            return;
+        }
+
+        if (low.includes('3 erros') || low.includes('erros')) {
+            postAtual.tag = '3 ERROS COMUNS';
+            postAtual.titulo = '3 erros que afastam clientes do seu perfil';
+            postAtual.subtitulo = 'Postar sem direção, faltar clareza na oferta e não ter um próximo passo claro.';
+            postAtual.legenda = `3 erros que afastam clientes do seu perfil 👇\n\nMuita gente posta todos os dias, mas não vê retorno porque o post não conecta o problema ao próximo passo.\n\n1️⃣ Falta de clareza logo nos primeiros segundos\n2️⃣ Visual confuso que não destaca a mensagem principal\n3️⃣ Ausência de uma chamada simples para conversar\n\nNa ${marca}, ajudamos você a transformar a presença digital em um canal que gera autoridade e conversas qualificadas.\n\nQuer melhorar o posicionamento do seu perfil? Fale com a gente em ${arroba}${whats ? ' ou no WhatsApp ' + whats : ''}.\n\n#MarketingDigital #InstagramDeNegocios #EDBrandingDigital #GestaoDeRedesSociais #Posicionamento`;
+        } else if (low.includes('whatsapp') || low.includes('comercial') || low.includes('oferta') || low.includes('venda')) {
+            postAtual.tag = 'CONEXÃO & RESULTADO';
+            postAtual.titulo = 'Transforme sua presença digital em novos negócios';
+            postAtual.subtitulo = 'Estratégia visual e comunicação feita para atrair o público certo todos os dias.';
+            postAtual.legenda = `Transforme sua presença digital em novos negócios 🚀\n\nSeu perfil precisa transmitir confiança e valor logo no primeiro olhar.\n\nA ${marca} cria conteúdos e artes alinhadas com a sua identidade para fortalecer sua marca e gerar oportunidades reais.\n\n📲 ${whats ? `Chame agora no WhatsApp (${whats})` : `Entre em contato pelo direct em ${arroba}`} e vamos estruturar seu próximo passo.\n\n#EDBrandingDigital #MarketingDeConteudo #VendasPeloInstagram #Branding #NegociosLocais`;
+        } else {
+            postAtual.tag = 'POSICIONAMENTO';
+            postAtual.titulo = `${marca}: clareza visual e estratégia para sua marca`;
+            postAtual.subtitulo = 'Conteúdos pensados para destacar o seu diferencial e construir autoridade no digital.';
+            postAtual.legenda = `${marca}: clareza visual e estratégia para sua marca ✨\n\nTer uma presença forte nas redes sociais vai muito além de "só postar". É sobre ter identidade, constância e uma mensagem que faça sentido para quem te acompanha.\n\nNa ${marca}, cuidamos da direção visual e da comunicação para que sua marca se destaque com profissionalismo.\n\n💬 Quer criar conteúdos assim para o seu perfil? Fale com a gente em ${arroba}${whats ? ' ou WhatsApp ' + whats : ''}.\n\n#EDBrandingDigital #BrandingDigital #SocialMedia #EstrategiaDigital #IdentidadeVisual`;
+        }
+
+        document.getElementById('legenda-post').textContent = postAtual.legenda;
         desenhar();
         salvarHistorico();
-        addMsg('ED branding Digital IA', `Pronto! Montei a arte com <strong>"${arte.titulo}"</strong>. Quer ajustar a posição ou mudar o texto?`);
+        document.getElementById('status-ia').textContent = 'Pronto • Arte e legenda geradas';
+        addMsg('ED branding Digital IA', `Pronto! Montei uma arte profissional com o título <strong>"${postAtual.titulo}"</strong> e já deixei a legenda pronta logo abaixo da imagem. Quer mudar o foco, deixar mais curto ou testar outro formato?`);
     }
 
     window.usarAtalho = function(texto) {
-        const foto = refUrl;
+        const foto = refUrl, b64 = refBase64, mime = refMime;
         document.getElementById('chat-input').value = '';
         window.limparAnexo();
-        executarCriacao(texto, foto);
+        executarConversa(texto, foto, b64, mime);
     };
 
     document.getElementById('form-chat').addEventListener('submit', (e) => {
         e.preventDefault();
         const inp = document.getElementById('chat-input');
         const txt = inp.value.trim();
-        const foto = refUrl;
+        const foto = refUrl, b64 = refBase64, mime = refMime;
         if (!txt && !foto) return;
         inp.value = '';
         window.limparAnexo();
-        executarCriacao(txt, foto);
+        executarConversa(txt, foto, b64, mime);
     });
+
+    window.copiarLegenda = function() {
+        const txt = document.getElementById('legenda-post').textContent;
+        navigator.clipboard.writeText(txt).then(() => {
+            const btn = document.getElementById('btn-copiar-legenda');
+            btn.textContent = 'Copiado!';
+            setTimeout(() => { btn.textContent = 'Copiar Legenda'; }, 1600);
+        });
+    };
 
     function getHist() {
         try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
@@ -612,7 +870,8 @@
         lista.unshift({
             id: Date.now(),
             data: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-            titulo: arte.titulo,
+            titulo: postAtual.titulo,
+            post: { ...postAtual },
             png: canvas.toDataURL('image/png')
         });
         if (lista.length > 20) lista.length = 20;
@@ -623,7 +882,7 @@
     window.baixarPNG = function() {
         const canvas = document.getElementById('canvas-arte');
         const a = document.createElement('a');
-        a.download = 'ed-branding-digital.png';
+        a.download = `ed-branding-digital-${document.getElementById('formato-arte').value}.png`;
         a.href = canvas.toDataURL('image/png');
         a.click();
     };
@@ -648,6 +907,7 @@
     }
 
     montarCores();
+    montarLegendaPadrao();
     desenhar();
     renderHist();
 })();
