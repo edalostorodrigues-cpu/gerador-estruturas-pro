@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrandFlow IA — Estúdio de Marketing Visual com Histórico</title>
-    <meta name="description" content="Crie artes personalizadas com seu logo e cores para Feed 4:5, Story, WhatsApp e Foto de Perfil, gere prompts de IA e salve seu histórico.">
+    <title>BrandFlow IA — Estúdio de Marketing Visual & Histórico</title>
+    <meta name="description" content="Personalize logo, cores e formatos (Feed 4:5, Story, WhatsApp, Foto de Perfil), gere prompts de IA e salve seu histórico.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .ad-box {
@@ -22,15 +22,15 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
-    <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
+    <header class="border-b border-slate-800 bg-slate-900/95 sticky top-0 z-20">
         <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
                 <span class="bg-emerald-400 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm">BRAND</span>
                 <span class="font-bold text-lg tracking-tight">Flow<span class="text-emerald-400">IA</span></span>
             </div>
             <div class="flex items-center gap-2 text-xs">
-                <span id="info-formato-badge" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 (4:5)</span>
-                <span class="text-slate-400 hidden md:inline">Histórico salvo localmente • Exportável em JSON</span>
+                <span id="badge-dimensao" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 px</span>
+                <span class="text-slate-400 hidden md:inline">Histórico individual no navegador • Backup em JSON</span>
             </div>
         </div>
     </header>
@@ -45,28 +45,64 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <!-- COLUNA 1: CONFIGURAÇÕES DA MARCA E FORMATO (4 colunas) -->
+            <!-- COLUNA 1: TAMANHOS, LOGO, CORES E DADOS (4 colunas) -->
             <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                 <div>
-                    <h1 class="text-xl font-bold text-white">Configurar Marca & Arte</h1>
-                    <p class="text-xs text-slate-400 mt-1">Preencha os campos e escolha o formato exato da publicação.</p>
+                    <h1 class="text-xl font-bold text-white">1. Formato & Identidade</h1>
+                    <p class="text-xs text-slate-400 mt-1">Escolha o tamanho exato e personalize com a cara da marca.</p>
                 </div>
 
+                <!-- Seletor de Tamanho / Destino -->
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Logo da Marca (PNG/JPG)</label>
-                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-800 border border-slate-700 rounded-xl p-1.5 cursor-pointer">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">Tamanho / Destino da Arte</label>
+                    <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <option value="feed_4_5">Feed Instagram — Sem cortar na grade (1080 × 1350 • 4:5)</option>
+                        <option value="story_9_16">Story / Reels — Vertical tela cheia (1080 × 1920 • 9:16)</option>
+                        <option value="whats_quadrado">WhatsApp / Post Quadrado (1080 × 1080 • 1:1)</option>
+                        <option value="whats_status">WhatsApp Status / Compartilhar (1080 × 1920 • 9:16)</option>
+                        <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
+                    </select>
                 </div>
 
+                <!-- Logo + Posição + Tamanho -->
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Logo da Marca</label>
+                        <button type="button" onclick="removerLogo()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">Remover logo</button>
+                    </div>
+                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-900 border border-slate-700 rounded-lg p-1 cursor-pointer">
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Posição do Logo</label>
+                            <select id="logo-posicao" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                <option value="topo_esq">Topo Esquerdo</option>
+                                <option value="centro">Centralizado</option>
+                                <option value="rodape">Rodapé</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Tamanho do Logo</label>
+                            <select id="logo-tamanho" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                                <option value="pequeno">Compacto</option>
+                                <option value="medio" selected>Médio</option>
+                                <option value="grande">Destaque</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cores + Estilo de Fundo -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Cor Principal</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cor Principal</label>
                         <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
                             <input type="color" id="cor-primaria" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
                             <span id="hex-primaria" class="text-xs font-mono text-slate-300">#0F172A</span>
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Cor Destaque</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cor Destaque</label>
                         <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
                             <input type="color" id="cor-destaque" value="#10b981" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
                             <span id="hex-destaque" class="text-xs font-mono text-slate-300">#10B981</span>
@@ -75,78 +111,89 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tamanho / Destino da Arte</label>
-                    <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
-                        <option value="feed_4_5">Feed Instagram — Sem cortar na grade (1080 × 1350 • 4:5)</option>
-                        <option value="story_9_16">Story / Reels — Tela cheia vertical (1080 × 1920 • 9:16)</option>
-                        <option value="whats_quadrado">WhatsApp / Feed Quadrado (1080 × 1080 • 1:1)</option>
-                        <option value="whats_status">WhatsApp Status Vertical (1080 × 1920 • 9:16)</option>
-                        <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Estilo de Fundo</label>
+                    <select id="estilo-fundo" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
+                        <option value="gradiente">Degradê Moderno</option>
+                        <option value="solido">Cor Sólida Limpa</option>
+                        <option value="card">Moldura / Cartão Destacado</option>
                     </select>
                 </div>
 
+                <!-- Dados da Marca e Postagem -->
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nome da Marca / Perfil</label>
-                    <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nome da Marca / Perfil</label>
+                    <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Título / Mensagem Principal</label>
-                    <input type="text" id="marca-headline" value="Resultados claros com estratégia e consistência" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tema da Postagem / Campanha</label>
-                    <input type="text" id="marca-tema" placeholder="Ex: Lançamento, dica rápida, bastidores, oferta..." value="Dica prática do dia" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Frase / Mensagem Principal</label>
+                    <input type="text" id="marca-headline" value="Soluções que geram valor real todos os dias" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">@Arroba / Contato</label>
-                        <input type="text" id="marca-arroba" value="@suamarca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tema da Arte</label>
+                        <input type="text" id="marca-tema" value="Dica do Dia" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tom de Voz</label>
-                        <select id="marca-tom" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tom de Voz</label>
+                        <select id="marca-tom" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white">
                             <option value="Profissional e direto">Profissional e direto</option>
                             <option value="Próximo e humano">Próximo e humano</option>
                             <option value="Autoridade e educativo">Autoridade e educativo</option>
-                            <option value="Energético e comercial">Energético e comercial</option>
+                            <option value="Comercial e objetivo">Comercial e objetivo</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">@Instagram / Site</label>
+                        <input type="text" id="marca-arroba" value="@suamarca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">WhatsApp / Contato</label>
+                        <input type="text" id="marca-contato" placeholder="(51) 99999-9999" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
                     </div>
                 </div>
             </section>
 
-            <!-- COLUNA 2: PRÉVIA + PROMPT IA (4 colunas) -->
+            <!-- COLUNA 2: PRÉVIA COM GUIA DE ENQUADRAMENTO + PROMPT IA (4 colunas) -->
             <section class="lg:col-span-4 space-y-6">
 
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
                         <div>
-                            <h2 class="text-base font-bold text-white">Prévia da Arte</h2>
-                            <p id="dica-enquadramento" class="text-[11px] text-slate-400">Formato 4:5 sem corte na grade</p>
+                            <h2 class="text-base font-bold text-white">2. Prévia da Arte</h2>
+                            <p id="descricao-formato" class="text-[11px] text-emerald-300">Feed 4:5 sem cortar na grade</p>
                         </div>
-                        <button onclick="salvarEbaixarPNG()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        <button onclick="baixarPNGesalvar()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
                             Baixar PNG + Salvar
                         </button>
                     </div>
 
-                    <div class="flex justify-center bg-slate-950 border border-slate-800 rounded-xl p-3 overflow-hidden">
+                    <div class="flex flex-col items-center bg-slate-950 border border-slate-800 rounded-xl p-3">
                         <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 360px;"></canvas>
+                        <div class="mt-2.5 flex items-center gap-3 text-[11px] text-slate-400">
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" id="mostrar-guias" checked class="accent-emerald-400">
+                                Mostrar guia de corte/avatar na prévia
+                            </label>
+                        </div>
                     </div>
                 </div>
 
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
                         <div>
-                            <h2 class="text-sm font-bold text-white">Prompt Calibrado p/ IA</h2>
+                            <h2 class="text-sm font-bold text-white">3. Prompt Personalizado p/ IA</h2>
                             <p id="status-acao" class="text-[11px] text-slate-400">Pronto para copiar ou salvar.</p>
                         </div>
                         <div class="flex gap-1.5">
                             <button onclick="copiarPrompt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
                                 Copiar
                             </button>
-                            <button onclick="registrarNoHistorico('Prompt salvo manualmente')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+                            <button onclick="registrarNoHistorico('Prompt salvo')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
                                 + Histórico
                             </button>
                         </div>
@@ -161,18 +208,18 @@
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
                         <div>
-                            <h2 class="text-lg font-bold text-white">Histórico de Criações</h2>
-                            <p class="text-xs text-slate-400">Fica salvo no navegador de quem usa o app.</p>
+                            <h2 class="text-lg font-bold text-white">4. Histórico de Criações</h2>
+                            <p class="text-xs text-slate-400">Salvo no navegador do usuário + backup JSON.</p>
                         </div>
                         <span id="contador-historico" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-semibold">0 itens</span>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mb-4">
                         <button onclick="exportarHistoricoJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                            Exportar Backup (.JSON)
+                            Exportar .JSON
                         </button>
                         <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                            Importar Backup
+                            Importar .JSON
                             <input type="file" id="input-importar-json" accept="application/json" class="hidden">
                         </label>
                         <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-800/60 cursor-pointer">
@@ -180,9 +227,7 @@
                         </button>
                     </div>
 
-                    <div id="lista-historico" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
-                        <p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Gere uma arte e clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>
-                    </div>
+                    <div id="lista-historico" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
                 </div>
 
                 <div class="ad-box w-full h-20 rounded-xl mt-6">
@@ -195,31 +240,33 @@
     </main>
 
     <script>
-        const STORAGE_KEY = 'brandflow_ia_historico_v1';
+        const STORAGE_KEY = 'brandflow_ia_historico_v2';
         let logoImg = null;
         let logoDataUrl = '';
 
-        const elLogo = document.getElementById('input-logo');
-        const elPrimaria = document.getElementById('cor-primaria');
-        const elDestaque = document.getElementById('cor-destaque');
-        const elFormato = document.getElementById('formato-arte');
-        const elNome = document.getElementById('marca-nome');
-        const elHeadline = document.getElementById('marca-headline');
-        const elTema = document.getElementById('marca-tema');
-        const elArroba = document.getElementById('marca-arroba');
-        const elTom = document.getElementById('marca-tom');
-        const canvas = document.getElementById('canvas-arte');
-        const ctx = canvas.getContext('2d');
-
         const FORMATOS = {
-            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 (4:5)', dica: 'Feed Instagram sem cortar na grade' },
-            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 (9:16)', dica: 'Story / Reels vertical com margem segura' },
-            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 (1:1)', dica: 'WhatsApp / Feed quadrado' },
-            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 (9:16)', dica: 'WhatsApp Status vertical' },
-            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 (Avatar)', dica: 'Enquadramento central para foto de perfil' }
+            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem cortar na grade do Instagram' },
+            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16 — área central segura' },
+            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'WhatsApp / Feed Quadrado 1:1' },
+            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'WhatsApp Status 9:16' },
+            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil — guia circular de recorte' }
         };
 
-        elLogo.addEventListener('change', (e) => {
+        const ESCALA_LOGO = { pequeno: 0.75, medio: 1, grande: 1.3 };
+
+        const ids = [
+            'formato-arte', 'logo-posicao', 'logo-tamanho', 'cor-primaria',
+            'cor-destaque', 'estilo-fundo', 'marca-nome', 'marca-headline',
+            'marca-tema', 'marca-tom', 'marca-arroba', 'marca-contato', 'mostrar-guias'
+        ];
+
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', atualizarTudo);
+            el.addEventListener('change', atualizarTudo);
+        });
+
+        document.getElementById('input-logo').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -235,10 +282,12 @@
             reader.readAsDataURL(file);
         });
 
-        [elPrimaria, elDestaque, elFormato, elNome, elHeadline, elTema, elArroba, elTom].forEach(el => {
-            el.addEventListener('input', atualizarTudo);
-            el.addEventListener('change', atualizarTudo);
-        });
+        function removerLogo() {
+            logoImg = null;
+            logoDataUrl = '';
+            document.getElementById('input-logo').value = '';
+            atualizarTudo();
+        }
 
         document.getElementById('input-importar-json').addEventListener('change', (e) => {
             const file = e.target.files[0];
@@ -250,7 +299,7 @@
                     if (Array.isArray(dados)) {
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
                         renderHistorico();
-                        document.getElementById('status-acao').innerText = 'Histórico importado com sucesso!';
+                        document.getElementById('status-acao').innerText = 'Backup JSON importado!';
                     }
                 } catch {
                     alert('Arquivo JSON inválido.');
@@ -259,10 +308,12 @@
             reader.readAsText(file);
         });
 
-        function wrapText(context, text, x, y, maxWidth, lineHeight) {
-            const words = text.split(' ');
+        function wrapText(context, text, x, y, maxWidth, lineHeight, align = 'left') {
+            const words = (text || '').split(' ');
             let line = '';
             let currentY = y;
+            context.textAlign = align;
+
             for (let n = 0; n < words.length; n++) {
                 const testLine = line + words[n] + ' ';
                 if (context.measureText(testLine).width > maxWidth && n > 0) {
@@ -274,156 +325,220 @@
                 }
             }
             context.fillText(line.trim(), x, currentY);
+            context.textAlign = 'left';
             return currentY;
         }
 
-        function desenharCanvas() {
-            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
-            document.getElementById('info-formato-badge').innerText = fmtObj.badge;
-            document.getElementById('dica-enquadramento').innerText = fmtObj.dica;
+        function desenharArte(incluirGuias = true) {
+            const fmtKey = document.getElementById('formato-arte').value;
+            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
+            document.getElementById('badge-dimensao').innerText = fmtObj.badge;
+            document.getElementById('descricao-formato').innerText = fmtObj.desc;
 
+            const canvas = document.getElementById('canvas-arte');
+            const ctx = canvas.getContext('2d');
             canvas.width = fmtObj.w;
             canvas.height = fmtObj.h;
 
-            const primaria = elPrimaria.value;
-            const destaque = elDestaque.value;
-            const nome = (elNome.value || 'Sua Marca').trim();
-            const headline = (elHeadline.value || 'Sua mensagem principal').trim();
-            const tema = (elTema.value || '').trim();
-            const arroba = (elArroba.value || '@suamarca').trim();
+            const W = canvas.width;
+            const H = canvas.height;
+            const primaria = document.getElementById('cor-primaria').value;
+            const destaque = document.getElementById('cor-destaque').value;
+            const estilo = document.getElementById('estilo-fundo').value;
+            const posLogo = document.getElementById('logo-posicao').value;
+            const escala = ESCALA_LOGO[document.getElementById('logo-tamanho').value] || 1;
+            const nome = (document.getElementById('marca-nome').value || 'Sua Marca').trim();
+            const headline = (document.getElementById('marca-headline').value || 'Sua mensagem principal').trim();
+            const tema = (document.getElementById('marca-tema').value || '').trim();
+            const arroba = (document.getElementById('marca-arroba').value || '@suamarca').trim();
+            const contato = (document.getElementById('marca-contato').value || '').trim();
 
             document.getElementById('hex-primaria').innerText = primaria.toUpperCase();
             document.getElementById('hex-destaque').innerText = destaque.toUpperCase();
 
-            const W = canvas.width;
-            const H = canvas.height;
+            // Fundo
+            if (estilo === 'gradiente') {
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, primaria);
+                grad.addColorStop(1, '#020617');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+            } else {
+                ctx.fillStyle = primaria;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            // Faixa de destaque no topo
+            ctx.fillStyle = destaque;
+            ctx.fillRect(0, 0, W, 18);
+
             const isVertical = H > W;
-            const isAvatar = elFormato.value === 'perfil_avatar';
+            const isAvatar = fmtKey === 'perfil_avatar';
             const pad = Math.round(W * (isVertical ? 0.10 : 0.08));
 
-            // Fundo
-            ctx.fillStyle = primaria;
-            ctx.fillRect(0, 0, W, H);
-
-            // Faixa superior
-            ctx.fillStyle = destaque;
-            ctx.fillRect(0, 0, W, isAvatar ? 28 : 18);
+            if (estilo === 'card' && !isAvatar) {
+                ctx.strokeStyle = destaque;
+                ctx.lineWidth = 5;
+                ctx.strokeRect(pad * 0.65, pad * 0.65, W - (pad * 1.3), H - (pad * 1.3));
+            }
 
             if (isAvatar) {
-                // Layout focado em foto de perfil centralizada
                 ctx.textAlign = 'center';
-                let yAvatar = H * 0.24;
-
+                let yAvatar = H * 0.23;
                 if (logoImg) {
-                    const size = 260;
-                    const ratio = Math.min(size / logoImg.width, size / logoImg.height);
+                    const maxDim = 250 * escala;
+                    const ratio = Math.min(maxDim / logoImg.width, maxDim / logoImg.height);
                     const lw = logoImg.width * ratio;
                     const lh = logoImg.height * ratio;
                     ctx.drawImage(logoImg, (W - lw) / 2, yAvatar, lw, lh);
-                    yAvatar += lh + 50;
+                    yAvatar += lh + 45;
                 } else {
+                    const r = 95 * escala;
                     ctx.fillStyle = destaque;
                     ctx.beginPath();
-                    ctx.arc(W / 2, yAvatar + 95, 95, 0, Math.PI * 2);
+                    ctx.arc(W / 2, yAvatar + r, r, 0, Math.PI * 2);
                     ctx.fill();
 
                     ctx.fillStyle = primaria;
-                    ctx.font = 'bold 64px sans-serif';
+                    ctx.font = `bold ${Math.round(60 * escala)}px sans-serif`;
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(nome.substring(0, 2).toUpperCase(), W / 2, yAvatar + 95);
-                    yAvatar += 235;
+                    ctx.fillText(nome.substring(0, 2).toUpperCase(), W / 2, yAvatar + r);
+                    yAvatar += (r * 2) + 40;
                 }
 
                 ctx.textBaseline = 'top';
                 ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 54px sans-serif';
+                ctx.font = 'bold 52px sans-serif';
                 ctx.fillText(nome, W / 2, yAvatar);
 
                 ctx.fillStyle = destaque;
-                ctx.font = '600 30px sans-serif';
-                ctx.fillText(arroba, W / 2, yAvatar + 72);
+                ctx.font = '600 28px sans-serif';
+                ctx.fillText(arroba, W / 2, yAvatar + 68);
                 ctx.textAlign = 'left';
-                return;
-            }
-
-            let cursorY = pad + (isVertical ? 95 : 25);
-
-            if (logoImg) {
-                const ratio = Math.min(280 / logoImg.width, 130 / logoImg.height);
-                const lw = logoImg.width * ratio;
-                const lh = logoImg.height * ratio;
-                ctx.drawImage(logoImg, pad, cursorY, lw, lh);
-                cursorY += lh + 48;
             } else {
-                ctx.fillStyle = destaque;
-                ctx.beginPath();
-                ctx.roundRect(pad, cursorY, 92, 92, 18);
-                ctx.fill();
+                let cursorY = pad + (isVertical ? 110 : 25);
 
-                ctx.fillStyle = primaria;
-                ctx.font = 'bold 40px sans-serif';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(nome.substring(0, 2).toUpperCase(), pad + 18, cursorY + 46);
-                cursorY += 130;
+                const desenharBlocoLogo = (xPos, yPos, alignCenter = false) => {
+                    if (logoImg) {
+                        const maxW = 260 * escala;
+                        const maxH = 120 * escala;
+                        const ratio = Math.min(maxW / logoImg.width, maxH / logoImg.height);
+                        const lw = logoImg.width * ratio;
+                        const lh = logoImg.height * ratio;
+                        const finalX = alignCenter ? (W - lw) / 2 : xPos;
+                        ctx.drawImage(logoImg, finalX, yPos, lw, lh);
+                        return lh + 35;
+                    } else {
+                        const s = 86 * escala;
+                        const finalX = alignCenter ? (W - s) / 2 : xPos;
+                        ctx.fillStyle = destaque;
+                        ctx.beginPath();
+                        ctx.roundRect(finalX, yPos, s, s, 18);
+                        ctx.fill();
+
+                        ctx.fillStyle = primaria;
+                        ctx.font = `bold ${Math.round(38 * escala)}px sans-serif`;
+                        ctx.textBaseline = 'middle';
+                        ctx.textAlign = alignCenter ? 'center' : 'left';
+                        ctx.fillText(nome.substring(0, 2).toUpperCase(), alignCenter ? W / 2 : finalX + 16, yPos + (s / 2));
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'top';
+                        return s + 30;
+                    }
+                };
+
+                if (posLogo === 'topo_esq') {
+                    cursorY += desenharBlocoLogo(pad, cursorY, false);
+                } else if (posLogo === 'centro') {
+                    cursorY += desenharBlocoLogo(pad, cursorY, true);
+                }
+
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = destaque;
+                ctx.font = 'bold 28px sans-serif';
+                const topoTexto = (tema ? `${nome} • ${tema}` : nome).toUpperCase();
+                ctx.fillText(topoTexto, pad, cursorY);
+                cursorY += 52;
+
+                ctx.fillStyle = destaque;
+                ctx.fillRect(pad, cursorY, 105, 6);
+                cursorY += 38;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${isVertical ? 56 : 52}px sans-serif`;
+                wrapText(ctx, headline, pad, cursorY, W - (pad * 2), isVertical ? 74 : 68, 'left');
+
+                if (posLogo === 'rodape') {
+                    const rodapeLogoY = H - pad - (isVertical ? 230 : 170);
+                    desenharBlocoLogo(pad, rodapeLogoY, false);
+                }
+
+                const footerY = H - pad - (isVertical ? 100 : 35);
+                ctx.fillStyle = 'rgba(255,255,255,0.16)';
+                ctx.fillRect(pad, footerY - 22, W - (pad * 2), 2);
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '600 26px sans-serif';
+                ctx.fillText(arroba, pad, footerY);
+
+                const direitaTexto = contato || fmtObj.badge;
+                ctx.fillStyle = destaque;
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillText(direitaTexto, W - pad - ctx.measureText(direitaTexto).width, footerY);
             }
 
-            ctx.textBaseline = 'top';
-            ctx.fillStyle = destaque;
-            ctx.font = 'bold 30px sans-serif';
-            ctx.fillText((tema ? `${nome} • ${tema}` : nome).toUpperCase(), pad, cursorY);
-            cursorY += 56;
+            // Guias visuais apenas na prévia da tela
+            if (incluirGuias && document.getElementById('mostrar-guias').checked) {
+                ctx.save();
+                ctx.setLineDash([12, 10]);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.lineWidth = 3;
 
-            ctx.fillStyle = destaque;
-            ctx.fillRect(pad, cursorY, 110, 6);
-            cursorY += 42;
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `bold ${isVertical ? 58 : 54}px sans-serif`;
-            wrapText(ctx, headline, pad, cursorY, W - (pad * 2), isVertical ? 76 : 70);
-
-            const footerY = H - pad - (isVertical ? 95 : 35);
-            ctx.fillStyle = 'rgba(255,255,255,0.16)';
-            ctx.fillRect(pad, footerY - 24, W - (pad * 2), 2);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 28px sans-serif';
-            ctx.fillText(arroba, pad, footerY);
-
-            ctx.fillStyle = destaque;
-            ctx.font = 'bold 24px sans-serif';
-            const label = fmtObj.badge;
-            ctx.fillText(label, W - pad - ctx.measureText(label).width, footerY);
+                if (isAvatar) {
+                    ctx.beginPath();
+                    ctx.arc(W / 2, H / 2, (W / 2) - 24, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (isVertical) {
+                    // Área segura central em Story/Reels
+                    const safeTop = H * 0.14;
+                    const safeH = H * 0.72;
+                    ctx.strokeRect(24, safeTop, W - 48, safeH);
+                }
+                ctx.restore();
+            }
         }
 
         function gerarPrompt() {
-            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
-            const nome = (elNome.value || 'Sua Marca').trim();
-            const headline = (elHeadline.value || 'Mensagem principal').trim();
-            const tema = (elTema.value || 'Conteúdo da marca').trim();
-            const arroba = (elArroba.value || '@suamarca').trim();
-            const tom = elTom.value;
-            const pHex = elPrimaria.value.toUpperCase();
-            const dHex = elDestaque.value.toUpperCase();
+            const fmtKey = document.getElementById('formato-arte').value;
+            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
+            const nome = (document.getElementById('marca-nome').value || 'Sua Marca').trim();
+            const headline = (document.getElementById('marca-headline').value || 'Mensagem principal').trim();
+            const tema = (document.getElementById('marca-tema').value || 'Conteúdo da marca').trim();
+            const arroba = (document.getElementById('marca-arroba').value || '@suamarca').trim();
+            const contato = (document.getElementById('marca-contato').value || '').trim();
+            const tom = document.getElementById('marca-tom').value;
+            const pHex = document.getElementById('cor-primaria').value.toUpperCase();
+            const dHex = document.getElementById('cor-destaque').value.toUpperCase();
 
-            const prompt = `=== PROMPT DE MARKETING — ${nome.toUpperCase()} ===
-Marca: ${nome} (${arroba})
-Formato alvo: ${fmtObj.dica} [${fmtObj.badge}]
-Tema da postagem: ${tema}
+            const prompt = `=== PROMPT DE MARKETING CALIBRADO ===
+Marca: ${nome} (${arroba}${contato ? ' | ' + contato : ''})
+Formato: ${fmtObj.desc} [${fmtObj.badge}]
+Tema: ${tema}
 Mensagem central: "${headline}"
 Tom de voz: ${tom}
-Paleta de referência: Fundo ${pHex} | Destaque ${dHex}
+Cores da marca: Principal ${pHex} | Destaque ${dHex}
 
-Crie:
-1. Legenda completa para a publicação no tom "${tom}", com gancho inicial forte e chamada para ação coerente com ${arroba}.
-2. Sugestão de textos curtos para os slides ou frames complementares (se aplicável).
-3. 5 hashtags relevantes ao tema "${tema}".`;
+Entregue:
+1. Legenda pronta para publicar no tom "${tom}" com chamada para ação clara.
+2. Ideias de variação ou sequência para o formato ${fmtObj.badge}.
+3. 5 hashtags relevantes.`;
 
             document.getElementById('saida-prompt').innerText = prompt;
             return prompt;
         }
 
         function atualizarTudo() {
-            desenharCanvas();
+            desenharArte(true);
             gerarPrompt();
         }
 
@@ -441,40 +556,53 @@ Crie:
         }
 
         function registrarNoHistorico(origem = 'Salvo') {
-            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
+            desenharArte(false);
+            const canvas = document.getElementById('canvas-arte');
+            const fmtKey = document.getElementById('formato-arte').value;
+            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
+
             const item = {
                 id: Date.now(),
                 data: new Date().toLocaleString('pt-BR'),
                 origem,
-                formatoKey: elFormato.value,
-                formatoLabel: fmtObj.badge,
-                nome: (elNome.value || 'Sua Marca').trim(),
-                headline: (elHeadline.value || '').trim(),
-                tema: (elTema.value || '').trim(),
-                arroba: (elArroba.value || '@suamarca').trim(),
-                tom: elTom.value,
-                corPrimaria: elPrimaria.value,
-                corDestaque: elDestaque.value,
+                formatoKey: fmtKey,
+                formatoBadge: fmtObj.badge,
+                logoPosicao: document.getElementById('logo-posicao').value,
+                logoTamanho: document.getElementById('logo-tamanho').value,
+                corPrimaria: document.getElementById('cor-primaria').value,
+                corDestaque: document.getElementById('cor-destaque').value,
+                estiloFundo: document.getElementById('estilo-fundo').value,
+                nome: (document.getElementById('marca-nome').value || 'Sua Marca').trim(),
+                headline: (document.getElementById('marca-headline').value || '').trim(),
+                tema: (document.getElementById('marca-tema').value || '').trim(),
+                arroba: (document.getElementById('marca-arroba').value || '@suamarca').trim(),
+                contato: (document.getElementById('marca-contato').value || '').trim(),
+                tom: document.getElementById('marca-tom').value,
                 logoDataUrl,
                 prompt: gerarPrompt(),
                 previewPng: canvas.toDataURL('image/png')
             };
 
+            desenharArte(true);
+
             const lista = getHistorico();
             lista.unshift(item);
-            // Limita a 30 itens para manter leveza no navegador
             if (lista.length > 30) lista.length = 30;
             setHistorico(lista);
-            document.getElementById('status-acao').innerText = `${origem} em ${new Date().toLocaleTimeString('pt-BR')}.`;
+            document.getElementById('status-acao').innerText = `${origem} às ${new Date().toLocaleTimeString('pt-BR')}.`;
         }
 
-        function salvarEbaixarPNG() {
-            atualizarTudo();
+        function baixarPNGesalvar() {
+            desenharArte(false);
+            const canvas = document.getElementById('canvas-arte');
+            const fmtKey = document.getElementById('formato-arte').value;
+            const slug = (document.getElementById('marca-nome').value || 'arte').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
             const link = document.createElement('a');
-            const slug = (elNome.value || 'arte').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            link.download = `${slug}-${elFormato.value}.png`;
+            link.download = `${slug}-${fmtKey}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
+
             registrarNoHistorico('PNG baixado + salvo');
         }
 
@@ -482,14 +610,18 @@ Crie:
             const item = getHistorico().find(x => x.id === id);
             if (!item) return;
 
-            elFormato.value = item.formatoKey || 'feed_4_5';
-            elNome.value = item.nome || '';
-            elHeadline.value = item.headline || '';
-            elTema.value = item.tema || '';
-            elArroba.value = item.arroba || '';
-            elTom.value = item.tom || 'Profissional e direto';
-            elPrimaria.value = item.corPrimaria || '#0f172a';
-            elDestaque.value = item.corDestaque || '#10b981';
+            document.getElementById('formato-arte').value = item.formatoKey || 'feed_4_5';
+            document.getElementById('logo-posicao').value = item.logoPosicao || 'topo_esq';
+            document.getElementById('logo-tamanho').value = item.logoTamanho || 'medio';
+            document.getElementById('cor-primaria').value = item.corPrimaria || '#0f172a';
+            document.getElementById('cor-destaque').value = item.corDestaque || '#10b981';
+            document.getElementById('estilo-fundo').value = item.estiloFundo || 'gradiente';
+            document.getElementById('marca-nome').value = item.nome || '';
+            document.getElementById('marca-headline').value = item.headline || '';
+            document.getElementById('marca-tema').value = item.tema || '';
+            document.getElementById('marca-arroba').value = item.arroba || '';
+            document.getElementById('marca-contato').value = item.contato || '';
+            document.getElementById('marca-tom').value = item.tom || 'Profissional e direto';
 
             if (item.logoDataUrl) {
                 logoDataUrl = item.logoDataUrl;
@@ -500,16 +632,13 @@ Crie:
                 };
                 img.src = logoDataUrl;
             } else {
-                logoImg = null;
-                logoDataUrl = '';
-                atualizarTudo();
+                removerLogo();
             }
-            document.getElementById('status-acao').innerText = `Item de ${item.data} carregado na tela.`;
+            document.getElementById('status-acao').innerText = `Item de ${item.data} carregado.`;
         }
 
         function excluirItemHistorico(id) {
-            const nova = getHistorico().filter(x => x.id !== id);
-            setHistorico(nova);
+            setHistorico(getHistorico().filter(x => x.id !== id));
         }
 
         function limparHistorico() {
@@ -533,7 +662,7 @@ Crie:
             document.getElementById('contador-historico').innerText = `${lista.length} ${lista.length === 1 ? 'item' : 'itens'}`;
 
             if (!lista.length) {
-                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>';
+                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Gere uma arte e clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>';
                 return;
             }
 
@@ -543,7 +672,7 @@ Crie:
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold text-white truncate">${item.nome}</span>
-                            <span class="text-[10px] text-emerald-400 font-semibold shrink-0">${item.formatoLabel}</span>
+                            <span class="text-[10px] text-emerald-400 font-semibold shrink-0">${item.formatoBadge}</span>
                         </div>
                         <p class="text-[11px] text-slate-400 truncate mt-0.5">${item.headline || item.tema || 'Criação salva'}</p>
                         <p class="text-[10px] text-slate-500 mt-1">${item.data} • ${item.origem}</p>
