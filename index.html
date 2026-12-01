@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ED branding Digital — Estúdio Visual, Referências & Chat IA</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ED branding Digital — Estúdio Visual & Chat IA</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -13,8 +12,8 @@
             color: #f1f5f9;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
-        .bf-header {
-            background: rgba(15, 23, 42, 0.95);
+        .header {
+            background: #0f172a;
             border-bottom: 1px solid #1e293b;
             padding: 14px 20px;
             display: flex;
@@ -23,39 +22,64 @@
             justify-content: space-between;
             gap: 12px;
         }
-        .bf-container {
+        .brand-badge {
+            background: #34d399;
+            color: #020617;
+            font-weight: 900;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .pill {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #6ee7b7;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .wrap {
             max-width: 1320px;
             margin: 0 auto;
             padding: 20px;
         }
-        .bf-grid {
+        .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
             align-items: start;
         }
         @media (max-width: 1024px) {
-            .bf-grid { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
         }
-        .bf-card {
+        .card {
             background: #0f172a;
             border: 1px solid #1e293b;
             border-radius: 16px;
             padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .bf-card-destaque {
-            border-color: rgba(16, 185, 129, 0.45);
+        .card-green {
+            border-color: rgba(52, 211, 153, 0.45);
         }
-        .bf-label {
+        .box {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .lbl {
             display: block;
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
             color: #cbd5e1;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
-        .bf-input, .bf-select {
+        .inp, .sel {
             width: 100%;
             background: #1e293b;
             color: #f8fafc;
@@ -64,815 +88,569 @@
             padding: 8px 10px;
             font-size: 13px;
         }
-        .bf-btn-primary {
+        .btn-go {
             background: #34d399;
             color: #020617;
             font-weight: 800;
             border: none;
             border-radius: 10px;
-            padding: 8px 12px;
+            padding: 9px 14px;
             font-size: 12px;
             cursor: pointer;
         }
-        .bf-btn-primary:hover { background: #6ee7b7; }
-        .bf-btn-sec {
+        .btn-go:hover { background: #6ee7b7; }
+        .btn-sub {
             background: #1e293b;
             color: #e2e8f0;
             border: 1px solid #334155;
             border-radius: 8px;
-            padding: 7px 10px;
+            padding: 6px 10px;
             font-size: 11px;
             cursor: pointer;
         }
-        .bf-btn-sec:hover { background: #334155; }
-        .bf-box-dark {
-            background: #020617;
-            border: 1px solid #1e293b;
-            border-radius: 12px;
-            padding: 12px;
-        }
-        .bf-ad {
-            background: #0f172a;
-            border: 1px dashed #334155;
-            color: #64748b;
-            font-size: 11px;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 18px;
-        }
-        .swatch-btn {
+        .btn-sub:hover { background: #334155; }
+        .swatch {
             height: 24px;
             width: 100%;
             border-radius: 6px;
             border: 1px solid rgba(255,255,255,0.25);
             cursor: pointer;
         }
-        .swatch-active {
+        .swatch-on {
             outline: 3px solid #ffffff;
             outline-offset: 2px;
         }
-        .is-hidden { display: none !important; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <header class="bf-header">
-        <div style="display:flex;align-items:center;gap:10px;">
-            <span style="background:#34d399;color:#020617;font-weight:900;padding:4px 9px;border-radius:6px;font-size:13px;">ED</span>
-            <span style="font-weight:700;font-size:18px;">branding <span style="color:#34d399;">Digital</span></span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
-            <span id="badge-dimensao" style="background:#1e293b;border:1px solid #334155;color:#6ee7b7;padding:4px 12px;border-radius:999px;font-weight:600;">1080 × 1350 px</span>
-            <span id="badge-modo-layout" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;padding:4px 12px;border-radius:999px;font-weight:600;">Posição: IA Automático</span>
-        </div>
-    </header>
+<header class="header">
+    <div style="display:flex;align-items:center;gap:10px;">
+        <span class="brand-badge">ED</span>
+        <span style="font-weight:700;font-size:18px;">branding <span style="color:#34d399;">Digital</span></span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span id="badge-dimensao" class="pill">1080 × 1350 px</span>
+        <span id="badge-modo" class="pill">Posição: IA Automático</span>
+    </div>
+</header>
 
-    <main class="bf-container">
-        <div class="bf-ad">
-            <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (TOPO) -->
-            Espaço de Anúncio Automático (Topo)
-        </div>
+<main class="wrap">
+    <div class="grid-3">
 
-        <div class="bf-grid">
+        <!-- 1. REFERÊNCIAS -->
+        <section class="card">
+            <div>
+                <h1 style="margin:0;font-size:18px;color:#fff;">1. Referências</h1>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Base fixa da ED branding Digital para montar suas artes.</p>
+            </div>
 
-            <!-- COLUNA 1: REFERÊNCIAS FIXAS -->
-            <section class="bf-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+                <label class="lbl" style="color:#6ee7b7;">Formato</label>
+                <select id="formato-arte" class="sel">
+                    <option value="feed_4_5">Feed Instagram — Sem corte (1080 × 1350 • 4:5)</option>
+                    <option value="story_9_16">Story / Reels — Tela cheia (1080 × 1920 • 9:16)</option>
+                    <option value="whats_quadrado">WhatsApp / Quadrado (1080 × 1080 • 1:1)</option>
+                    <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
+                </select>
+            </div>
+
+            <div class="box" style="display:flex;flex-direction:column;gap:10px;">
                 <div>
-                    <h1 style="margin:0;font-size:18px;font-weight:700;color:#fff;">1. Referências</h1>
-                    <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Base visual fixa que a IA usa para montar suas artes.</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span class="lbl" style="margin:0;">Cor de Fundo</span>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <span id="amostra-fundo" style="width:18px;height:18px;border-radius:4px;border:1px solid #fff;background:#0f172a;display:inline-block;"></span>
+                            <span id="hex-primaria" style="font-size:11px;font-family:monospace;">#0F172A</span>
+                            <input type="color" id="cor-primaria" value="#0f172a" style="width:24px;height:24px;border:0;background:transparent;cursor:pointer;">
+                        </div>
+                    </div>
+                    <div id="paleta-fundo" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;"></div>
                 </div>
 
-                <div>
-                    <label class="bf-label" style="color:#6ee7b7;">Formato da Imagem</label>
-                    <select id="formato-arte" class="bf-select">
-                        <option value="feed_4_5">Feed Instagram — Sem corte na grade (1080 × 1350 • 4:5)</option>
-                        <option value="story_9_16">Story / Reels — Tela cheia (1080 × 1920 • 9:16)</option>
-                        <option value="whats_quadrado">WhatsApp / Feed Quadrado (1080 × 1080 • 1:1)</option>
-                        <option value="whats_status">WhatsApp Status (1080 × 1920 • 9:16)</option>
-                        <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
-                    </select>
+                <div style="border-top:1px solid #1e293b;padding-top:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span class="lbl" style="margin:0;">Cor de Destaque</span>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <span id="amostra-destaque" style="width:18px;height:18px;border-radius:4px;border:1px solid #fff;background:#10b981;display:inline-block;"></span>
+                            <span id="hex-destaque" style="font-size:11px;font-family:monospace;">#10B981</span>
+                            <input type="color" id="cor-destaque" value="#10b981" style="width:24px;height:24px;border:0;background:transparent;cursor:pointer;">
+                        </div>
+                    </div>
+                    <div id="paleta-destaque" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;"></div>
                 </div>
+            </div>
 
-                <div class="bf-box-dark" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="box" style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="lbl" style="margin:0;">Posição</span>
+                    <div style="display:flex;gap:4px;">
+                        <button type="button" id="btn-auto" onclick="setModo('auto')" class="btn-go" style="padding:4px 9px;font-size:11px;">IA Auto</button>
+                        <button type="button" id="btn-manual" onclick="setModo('manual')" class="btn-sub" style="padding:4px 9px;font-size:11px;">Manual</button>
+                    </div>
+                </div>
+                <p id="txt-modo" style="margin:0;font-size:11px;color:#6ee7b7;">IA Auto: organiza automaticamente conforme o formato.</p>
+
+                <div id="box-manual" class="hidden" style="border-top:1px solid #1e293b;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                     <div>
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                            <span class="bf-label" style="margin:0;">Cor Principal (Fundo)</span>
-                            <div style="display:flex;align-items:center;gap:6px;">
-                                <span id="amostra-fundo" style="width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,255,255,0.4);background:#0f172a;display:inline-block;"></span>
-                                <span id="hex-primaria" style="font-size:11px;font-family:monospace;color:#cbd5e1;">#0F172A</span>
-                                <input type="color" id="cor-primaria" value="#0f172a" style="width:24px;height:24px;border:0;background:transparent;cursor:pointer;">
-                            </div>
-                        </div>
-                        <div id="paleta-fundo" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;"></div>
-                    </div>
-
-                    <div style="border-top:1px solid #1e293b;padding-top:10px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                            <span class="bf-label" style="margin:0;">Cor de Destaque</span>
-                            <div style="display:flex;align-items:center;gap:6px;">
-                                <span id="amostra-destaque" style="width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,255,255,0.4);background:#10b981;display:inline-block;"></span>
-                                <span id="hex-destaque" style="font-size:11px;font-family:monospace;color:#cbd5e1;">#10B981</span>
-                                <input type="color" id="cor-destaque" value="#10b981" style="width:24px;height:24px;border:0;background:transparent;cursor:pointer;">
-                            </div>
-                        </div>
-                        <div id="paleta-destaque" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;"></div>
-                    </div>
-                </div>
-
-                <!-- POSIÇÃO DOS ELEMENTOS -->
-                <div class="bf-box-dark" style="display:flex;flex-direction:column;gap:8px;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                        <span class="bf-label" style="margin:0;">Posição dos Elementos</span>
-                        <div style="display:flex;gap:4px;background:#0f172a;padding:3px;border-radius:8px;border:1px solid #334155;">
-                            <button type="button" id="btn-modo-auto" onclick="setModoLayout('auto')" class="bf-btn-primary" style="padding:4px 9px;font-size:11px;">IA Automático</button>
-                            <button type="button" id="btn-modo-manual" onclick="setModoLayout('manual')" class="bf-btn-sec" style="padding:4px 9px;font-size:11px;border:none;">Manual</button>
-                        </div>
-                    </div>
-                    <p id="texto-modo-explicacao" style="margin:0;font-size:11px;color:#6ee7b7;">IA Automático: a IA organiza logo, título e subtítulo conforme o formato.</p>
-
-                    <div id="controles-manuais" class="is-hidden" style="border-top:1px solid #1e293b;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                        <div>
-                            <label class="bf-label">Posição na Arte</label>
-                            <select id="logo-posicao" class="bf-select" style="padding:6px;font-size:12px;">
-                                <option value="topo_esq">Topo Esquerdo</option>
-                                <option value="centro">Centralizado</option>
-                                <option value="topo_dir">Topo Direito</option>
-                                <option value="rodape">Logo no Rodapé</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="bf-label">Tamanho do Logo</label>
-                            <select id="logo-tamanho" class="bf-select" style="padding:6px;font-size:12px;">
-                                <option value="pequeno">Compacto</option>
-                                <option value="medio" selected>Médio</option>
-                                <option value="grande">Grande</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="bf-label">Estilo de Fundo</label>
-                            <select id="estilo-fundo" class="bf-select" style="padding:6px;font-size:12px;">
-                                <option value="gradiente">Degradê</option>
-                                <option value="solido">Sólido</option>
-                                <option value="card">Moldura</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="bf-label">Tamanho da Fonte</label>
-                            <select id="tamanho-fonte" class="bf-select" style="padding:6px;font-size:12px;">
-                                <option value="0.85">Compacto</option>
-                                <option value="1" selected>Padrão</option>
-                                <option value="1.18">Grande</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                        <label class="bf-label" style="margin:0;">Logo da Marca</label>
-                        <button type="button" onclick="removerLogo()" style="background:none;border:none;color:#fb7185;font-size:11px;cursor:pointer;">Remover</button>
-                    </div>
-                    <input type="file" id="input-logo" accept="image/*" class="bf-input" style="padding:6px;font-size:12px;">
-                </div>
-
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                    <div>
-                        <label class="bf-label">Nome / Perfil</label>
-                        <input type="text" id="marca-nome" value="ED branding Digital" class="bf-input">
+                        <label class="lbl">Posição</label>
+                        <select id="logo-posicao" class="sel" style="padding:6px;font-size:12px;">
+                            <option value="topo_esq">Topo Esquerdo</option>
+                            <option value="centro">Centralizado</option>
+                            <option value="topo_dir">Topo Direito</option>
+                            <option value="rodape">Rodapé</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="bf-label">Tom de Voz</label>
-                        <select id="marca-tom" class="bf-select">
-                            <option value="Profissional e direto">Profissional</option>
-                            <option value="Próximo e humano">Humano</option>
-                            <option value="Autoridade e educativo">Educativo</option>
-                            <option value="Comercial e persuasivo">Comercial</option>
+                        <label class="lbl">Tamanho Logo</label>
+                        <select id="logo-tamanho" class="sel" style="padding:6px;font-size:12px;">
+                            <option value="pequeno">Pequeno</option>
+                            <option value="medio" selected>Médio</option>
+                            <option value="grande">Grande</option>
                         </select>
                     </div>
                 </div>
+            </div>
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label class="lbl">Logo</label>
+                    <button type="button" onclick="removerLogo()" style="background:none;border:none;color:#fb7185;font-size:11px;cursor:pointer;">Remover</button>
+                </div>
+                <input type="file" id="input-logo" accept="image/*" class="inp" style="padding:6px;font-size:12px;">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                    <label class="lbl">Marca</label>
+                    <input type="text" id="marca-nome" value="ED branding Digital" class="inp">
+                </div>
+                <div>
+                    <label class="lbl">@Instagram</label>
+                    <input type="text" id="marca-arroba" value="@edbrandingdigital" class="inp">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CONVERSA COM A IA -->
+        <section class="card card-green">
+            <div style="border-bottom:1px solid #1e293b;padding-bottom:10px;">
+                <h2 style="margin:0;font-size:16px;color:#fff;">2. Conversa com a IA</h2>
+                <p style="margin:3px 0 0;font-size:11px;color:#94a3b8;">Escreva o que quer montar ou anexe uma foto de referência.</p>
+            </div>
+
+            <div id="chat-box" class="box" style="height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:12px;">
+                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;line-height:1.5;">
+                    <strong style="color:#34d399;">ED branding Digital IA:</strong> Olá! O que vamos montar hoje? Escreva o tema/texto do post ou clique no clipe 📎 para enviar uma foto de inspiração.
+                </div>
+            </div>
+
+            <div id="anexo-box" class="box hidden" style="display:flex;justify-content:space-between;align-items:center;padding:8px;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                    <img id="anexo-thumb" src="" alt="Ref" style="width:36px;height:36px;object-fit:cover;border-radius:6px;">
+                    <span id="anexo-nome" style="font-size:11px;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+                </div>
+                <button type="button" onclick="limparAnexo()" style="background:none;border:none;color:#fb7185;cursor:pointer;">✕</button>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" onclick="usarAtalho('Post com 3 dicas práticas de marketing no Instagram')" class="btn-sub">3 dicas</button>
+                <button type="button" onclick="usarAtalho('Chamada comercial para conquistar novos clientes')" class="btn-sub">Chamada comercial</button>
+                <button type="button" onclick="usarAtalho('Adapta para Story vertical')" class="btn-sub" style="color:#6ee7b7;">Story</button>
+            </div>
+
+            <form id="form-chat" style="display:flex;gap:8px;align-items:center;">
+                <label title="Anexar foto de referência" class="btn-sub" style="padding:9px 11px;font-size:14px;cursor:pointer;">
+                    📎
+                    <input type="file" id="input-ref" accept="image/*" class="hidden">
+                </label>
+                <input type="text" id="chat-input" placeholder="Ex: cria um post sobre gestão de redes sociais..." class="inp" style="flex:1;">
+                <button type="submit" id="btn-criar" class="btn-go">Criar</button>
+            </form>
+        </section>
+
+        <!-- 3. ARTE GERADA + HISTÓRICO -->
+        <section style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:10px;">
                     <div>
-                        <label class="bf-label">@Instagram / Site</label>
-                        <input type="text" id="marca-arroba" value="@edbrandingdigital" class="bf-input">
+                        <h2 style="margin:0;font-size:16px;color:#fff;">3. Arte Gerada</h2>
+                        <p id="desc-formato" style="margin:2px 0 0;font-size:11px;color:#6ee7b7;">Feed 4:5 — sem corte</p>
                     </div>
-                    <div>
-                        <label class="bf-label">WhatsApp / Contato</label>
-                        <input type="text" id="marca-contato" placeholder="(51) 99999-9999" class="bf-input">
-                    </div>
-                </div>
-            </section>
-
-            <!-- COLUNA 2: CONVERSA COM A IA -->
-            <section class="bf-card bf-card-destaque" style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:10px;">
-                    <div>
-                        <h2 style="margin:0;font-size:16px;font-weight:700;color:#fff;">2. Conversa com a IA</h2>
-                        <p id="status-digitando" style="margin:2px 0 0;font-size:11px;color:#94a3b8;">Explique o que quer montar ou envie uma foto de referência</p>
-                    </div>
-                    <button type="button" onclick="toggleConfigApi()" style="background:none;border:none;color:#6ee7b7;font-size:11px;text-decoration:underline;cursor:pointer;">API Gemini</button>
+                    <button type="button" onclick="baixarPNG()" class="btn-go">Baixar PNG</button>
                 </div>
 
-                <div id="box-api-gemini" class="bf-box-dark is-hidden">
-                    <label class="bf-label">Chave API Google AI Studio (opcional)</label>
-                    <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="bf-input">
+                <div class="box" style="display:flex;flex-direction:column;align-items:center;">
+                    <canvas id="canvas-arte" style="max-width:100%;max-height:280px;height:auto;border-radius:8px;background:#0f172a;"></canvas>
                 </div>
+            </div>
 
-                <div id="chat-mensagens" class="bf-box-dark" style="height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:12px;">
-                    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;line-height:1.5;color:#e2e8f0;">
-                        <strong style="color:#34d399;">ED branding Digital IA:</strong> Olá! Já configurei as referências da <strong>ED branding Digital</strong>.
-                        <br><br>O que você quer montar hoje? Escreva o texto/ideia do post ou anexe uma <strong>foto de referência</strong> no clipe 📎 para criarmos algo semelhante.
-                    </div>
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+                    <h2 style="margin:0;font-size:14px;color:#fff;">4. Histórico</h2>
+                    <span id="hist-count" style="background:#1e293b;padding:2px 8px;border-radius:999px;font-size:11px;">0</span>
                 </div>
+                <div id="hist-lista" style="max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+        </section>
 
-                <div id="preview-anexo-chat" class="bf-box-dark is-hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;">
-                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-                        <img id="img-anexo-thumb" src="" alt="Referência" style="width:38px;height:38px;object-fit:cover;border-radius:6px;border:1px solid #334155;">
-                        <span id="nome-anexo-chat" style="font-size:11px;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">imagem.jpg</span>
-                    </div>
-                    <button type="button" onclick="removerAnexoChat()" style="background:none;border:none;color:#fb7185;cursor:pointer;font-size:13px;">✕</button>
-                </div>
+    </div>
+</main>
 
-                <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    <button type="button" onclick="enviarSugestao('Cria um post de Instagram com 3 dicas práticas de posicionamento')" class="bf-btn-sec">Post 3 dicas</button>
-                    <button type="button" onclick="enviarSugestao('Faz uma arte comercial chamando para orçamento no direct')" class="bf-btn-sec">Chamada comercial</button>
-                    <button type="button" onclick="enviarSugestao('Adapta essa ideia para Story vertical')" class="bf-btn-sec" style="color:#6ee7b7;">Virar Story</button>
-                </div>
+<script>
+(function() {
+    const KEY = 'ed_branding_digital_hist_v2';
+    let modo = 'auto';
+    let logoImg = null;
+    let logoUrl = '';
+    let refUrl = '';
+    let arte = {
+        tag: 'ED BRANDING DIGITAL',
+        titulo: 'Post pronto para sua marca',
+        subtitulo: 'Digite o que deseja criar no chat ao lado e clique em Criar.'
+    };
 
-                <form onsubmit="processarBriefingChat(event)" style="display:flex;gap:8px;align-items:center;">
-                    <label title="Anexar foto de inspiração" class="bf-btn-sec" style="padding:9px 11px;font-size:14px;cursor:pointer;">
-                        📎
-                        <input type="file" id="input-foto-referencia" accept="image/*" class="hidden">
-                    </label>
-                    <input type="text" id="chat-input" placeholder="Descreva o post ou peça ajustes na posição..." class="bf-input" style="flex:1;">
-                    <button type="submit" class="bf-btn-primary">Criar</button>
-                </form>
-            </section>
+    const FUNDOS = ['#0f172a', '#020617', '#1e1b4b', '#172554', '#064e3b', '#3f1d2e', '#27272a', '#ffffff'];
+    const DESTAQUES = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#fb923c', '#22c55e', '#0f172a'];
+    const FORMATOS = {
+        feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem corte' },
+        story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16' },
+        whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Quadrado / WhatsApp 1:1' },
+        perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil 1:1' }
+    };
 
-            <!-- COLUNA 3: ARTE GERADA + HISTÓRICO -->
-            <section style="display:flex;flex-direction:column;gap:16px;">
-                <div class="bf-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #1e293b;padding-bottom:10px;margin-bottom:12px;">
-                        <div>
-                            <h2 style="margin:0;font-size:16px;font-weight:700;color:#fff;">3. Arte Gerada</h2>
-                            <p id="descricao-formato" style="margin:2px 0 0;font-size:11px;color:#6ee7b7;">Feed 4:5 — sem corte na grade</p>
-                        </div>
-                        <button onclick="baixarPNGesalvar()" class="bf-btn-primary">Baixar PNG + Salvar</button>
-                    </div>
+    function montarCores() {
+        document.getElementById('paleta-fundo').innerHTML = FUNDOS.map(h =>
+            `<button type="button" data-f="${h}" class="swatch" style="background:${h}" title="${h}"></button>`
+        ).join('');
+        document.getElementById('paleta-destaque').innerHTML = DESTAQUES.map(h =>
+            `<button type="button" data-d="${h}" class="swatch" style="background:${h}" title="${h}"></button>`
+        ).join('');
 
-                    <div class="bf-box-dark" style="display:flex;flex-direction:column;align-items:center;">
-                        <canvas id="canvas-arte" style="max-width:100%;max-height:290px;height:auto;border-radius:8px;"></canvas>
-                        <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;font-size:11px;color:#94a3b8;">
-                            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                                <input type="checkbox" id="mostrar-guias" checked>
-                                Guias de corte
-                            </label>
-                            <button type="button" onclick="registrarNoHistorico('Salvo manualmente')" style="background:none;border:none;color:#6ee7b7;cursor:pointer;font-size:11px;">+ Salvar no histórico</button>
-                        </div>
-                    </div>
-                </div>
+        document.querySelectorAll('[data-f]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('cor-primaria').value = btn.dataset.f;
+                desenhar();
+            });
+        });
+        document.querySelectorAll('[data-d]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('cor-destaque').value = btn.dataset.d;
+                desenhar();
+            });
+        });
+    }
 
-                <div class="bf-card" style="display:flex;flex-direction:column;gap:10px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:8px;">
-                        <div>
-                            <h2 style="margin:0;font-size:14px;font-weight:700;color:#fff;">4. Histórico</h2>
-                            <p style="margin:2px 0 0;font-size:11px;color:#94a3b8;">Reabra qualquer arte salva.</p>
-                        </div>
-                        <span id="contador-historico" style="background:#1e293b;color:#cbd5e1;font-size:11px;padding:2px 8px;border-radius:999px;">0</span>
-                    </div>
+    window.setModo = function(novo) {
+        modo = novo;
+        const isMan = modo === 'manual';
+        document.getElementById('btn-auto').className = isMan ? 'btn-sub' : 'btn-go';
+        document.getElementById('btn-manual').className = isMan ? 'btn-go' : 'btn-sub';
+        document.getElementById('box-manual').classList.toggle('hidden', !isMan);
+        document.getElementById('badge-modo').textContent = isMan ? 'Posição: Manual' : 'Posição: IA Automático';
+        document.getElementById('txt-modo').textContent = isMan
+            ? 'Manual ativo: escolha a posição e o tamanho do logo.'
+            : 'IA Auto: organiza automaticamente conforme o formato.';
+        desenhar();
+    };
 
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                        <button onclick="exportarHistoricoJSON()" class="bf-btn-sec">Exportar .JSON</button>
-                        <label class="bf-btn-sec" style="cursor:pointer;">
-                            Importar
-                            <input type="file" id="input-importar-json" accept="application/json" class="hidden">
-                        </label>
-                        <button onclick="limparHistorico()" class="bf-btn-sec" style="color:#fda4af;border-color:rgba(244,63,94,0.35);">Limpar</button>
-                    </div>
+    window.removerLogo = function() {
+        logoImg = null;
+        logoUrl = '';
+        document.getElementById('input-logo').value = '';
+        desenhar();
+    };
 
-                    <div id="lista-historico" style="max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
-                </div>
+    window.limparAnexo = function() {
+        refUrl = '';
+        document.getElementById('input-ref').value = '';
+        document.getElementById('anexo-box').classList.add('hidden');
+    };
 
-                <div class="bf-ad" style="margin:0;">
-                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE -->
-                    Espaço de Anúncio Automático
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <script>
-        const STORAGE_KEY = 'ed_branding_digital_historico_v1';
-        let logoImg = null;
-        let logoDataUrl = '';
-        let modoLayout = 'auto';
-        let estadoArte = {
-            etiqueta: 'ED BRANDING DIGITAL',
-            titulo: 'Converse com a IA ao lado para montar seu post',
-            subtitulo: 'Escreva sua ideia ou anexe uma foto de referência para gerar a arte com sua identidade.'
+    document.getElementById('input-logo').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+            logoUrl = ev.target.result;
+            const img = new Image();
+            img.onload = () => { logoImg = img; desenhar(); };
+            img.src = logoUrl;
         };
-        let refChatBase64 = '';
-        let refChatMime = '';
-        let refChatDataUrl = '';
+        r.readAsDataURL(f);
+    });
 
-        const CORES_FUNDO = ['#0f172a', '#020617', '#1e1b4b', '#172554', '#064e3b', '#3f1d2e', '#27272a', '#ffffff'];
-        const CORES_DESTAQUE = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#fb923c', '#22c55e', '#0f172a'];
-        const FORMATOS = {
-            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem corte na grade' },
-            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16 — área central segura' },
-            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'WhatsApp / Feed Quadrado 1:1' },
-            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'WhatsApp Status 9:16' },
-            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil — guia circular' }
+    document.getElementById('input-ref').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+            refUrl = ev.target.result;
+            document.getElementById('anexo-thumb').src = refUrl;
+            document.getElementById('anexo-nome').textContent = f.name;
+            document.getElementById('anexo-box').classList.remove('hidden');
         };
-        const ESCALA_LOGO = { pequeno: 0.75, medio: 1, grande: 1.3 };
+        r.readAsDataURL(f);
+    });
 
-        function montarPaletas() {
-            document.getElementById('paleta-fundo').innerHTML = CORES_FUNDO.map(hex =>
-                `<button type="button" onclick="escolherCor('fundo','${hex}')" data-fundo="${hex}" class="swatch-btn" style="background:${hex}" title="${hex}"></button>`
-            ).join('');
-            document.getElementById('paleta-destaque').innerHTML = CORES_DESTAQUE.map(hex =>
-                `<button type="button" onclick="escolherCor('destaque','${hex}')" data-destaque="${hex}" class="swatch-btn" style="background:${hex}" title="${hex}"></button>`
-            ).join('');
-        }
+    ['formato-arte', 'cor-primaria', 'cor-destaque', 'logo-posicao', 'logo-tamanho', 'marca-nome', 'marca-arroba'].forEach(id => {
+        document.getElementById(id).addEventListener('input', desenhar);
+        document.getElementById(id).addEventListener('change', desenhar);
+    });
 
-        function escolherCor(tipo, hex) {
-            if (tipo === 'fundo') document.getElementById('cor-primaria').value = hex;
-            else document.getElementById('cor-destaque').value = hex;
-            desenharArte(true);
-        }
+    function corClara(hex) {
+        const c = (hex || '#0f172a').replace('#', '');
+        if (c.length !== 6) return false;
+        const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+        return ((0.299 * r + 0.587 * g + 0.114 * b) / 255) > 0.65;
+    }
 
-        function atualizarDestaquesPaleta(primaria, destaque) {
-            document.getElementById('amostra-fundo').style.background = primaria;
-            document.getElementById('amostra-destaque').style.background = destaque;
-            document.getElementById('hex-primaria').innerText = primaria.toUpperCase();
-            document.getElementById('hex-destaque').innerText = destaque.toUpperCase();
-            document.querySelectorAll('[data-fundo]').forEach(b => b.classList.toggle('swatch-active', b.dataset.fundo.toLowerCase() === primaria.toLowerCase()));
-            document.querySelectorAll('[data-destaque]').forEach(b => b.classList.toggle('swatch-active', b.dataset.destaque.toLowerCase() === destaque.toLowerCase()));
-        }
-
-        function setModoLayout(novoModo) {
-            modoLayout = novoModo;
-            const manual = modoLayout === 'manual';
-            document.getElementById('btn-modo-auto').className = !manual ? 'bf-btn-primary' : 'bf-btn-sec';
-            document.getElementById('btn-modo-manual').className = manual ? 'bf-btn-primary' : 'bf-btn-sec';
-
-            const painelManual = document.getElementById('controles-manuais');
-            if (manual) painelManual.classList.remove('is-hidden');
-            else painelManual.classList.add('is-hidden');
-
-            document.getElementById('badge-modo-layout').innerText = manual ? 'Posição: Manual' : 'Posição: IA Automático';
-            document.getElementById('texto-modo-explicacao').innerText = manual
-                ? 'Manual ativo: altere a posição, logo, fundo ou fonte abaixo.'
-                : 'IA Automático: a IA organiza logo, título e subtítulo conforme o formato.';
-
-            desenharArte(true);
-        }
-
-        function resolverConfiguracaoLayout(fmtKey, tom) {
-            if (modoLayout === 'manual') {
-                return {
-                    posLogo: document.getElementById('logo-posicao').value,
-                    escalaLogo: ESCALA_LOGO[document.getElementById('logo-tamanho').value] || 1,
-                    estiloFundo: document.getElementById('estilo-fundo').value,
-                    escalaFonte: parseFloat(document.getElementById('tamanho-fonte').value) || 1
-                };
+    function escreverLinhas(ctx, texto, x, y, maxW, lineH, align) {
+        const palavras = String(texto || '').split(' ');
+        let linha = '';
+        let curY = y;
+        ctx.textAlign = align;
+        for (let i = 0; i < palavras.length; i++) {
+            const teste = linha + palavras[i] + ' ';
+            if (ctx.measureText(teste).width > maxW && i > 0) {
+                ctx.fillText(linha.trim(), x, curY);
+                linha = palavras[i] + ' ';
+                curY += lineH;
+            } else {
+                linha = teste;
             }
-            return {
-                posLogo: (fmtKey === 'story_9_16' || fmtKey === 'whats_status') ? 'centro' : 'topo_esq',
-                escalaLogo: fmtKey === 'perfil_avatar' ? 1.15 : 1,
-                estiloFundo: tom === 'Comercial e persuasivo' ? 'card' : 'gradiente',
-                escalaFonte: (fmtKey === 'story_9_16' || fmtKey === 'whats_status') ? 1.06 : 1
-            };
         }
+        ctx.fillText(linha.trim(), x, curY);
+        ctx.textAlign = 'left';
+        return curY + lineH;
+    }
 
-        function isCorClara(hex) {
-            const c = hex.replace('#', '');
-            if (c.length !== 6) return false;
-            const r = parseInt(c.substr(0, 2), 16), g = parseInt(c.substr(2, 2), 16), b = parseInt(c.substr(4, 2), 16);
-            return ((0.299 * r + 0.587 * g + 0.114 * b) / 255) > 0.65;
-        }
-
-        ['formato-arte', 'logo-posicao', 'logo-tamanho', 'cor-primaria', 'cor-destaque', 'estilo-fundo', 'tamanho-fonte', 'marca-nome', 'marca-tom', 'marca-arroba', 'marca-contato', 'mostrar-guias'].forEach(id => {
-            const el = document.getElementById(id);
-            el.addEventListener('input', () => desenharArte(true));
-            el.addEventListener('change', () => desenharArte(true));
-        });
-
-        function toggleConfigApi() {
-            const box = document.getElementById('box-api-gemini');
-            box.classList.toggle('is-hidden');
-        }
-
-        document.getElementById('input-logo').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                logoDataUrl = ev.target.result;
-                const img = new Image();
-                img.onload = () => { logoImg = img; desenharArte(true); };
-                img.src = logoDataUrl;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        function removerLogo() {
-            logoImg = null; logoDataUrl = '';
-            document.getElementById('input-logo').value = '';
-            desenharArte(true);
-        }
-
-        document.getElementById('input-foto-referencia').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                refChatDataUrl = ev.target.result;
-                refChatMime = file.type || 'image/jpeg';
-                refChatBase64 = refChatDataUrl.split(',')[1] || '';
-                document.getElementById('img-anexo-thumb').src = refChatDataUrl;
-                document.getElementById('nome-anexo-chat').innerText = file.name;
-                document.getElementById('preview-anexo-chat').classList.remove('is-hidden');
-            };
-            reader.readAsDataURL(file);
-        });
-
-        function removerAnexoChat() {
-            refChatBase64 = ''; refChatMime = ''; refChatDataUrl = '';
-            document.getElementById('input-foto-referencia').value = '';
-            document.getElementById('preview-anexo-chat').classList.add('is-hidden');
-        }
-
-        function wrapText(ctx, text, x, y, maxWidth, lineHeight, align = 'left') {
-            const words = (text || '').split(' ');
-            let line = '', currentY = y;
-            ctx.textAlign = align;
-            for (let n = 0; n < words.length; n++) {
-                const test = line + words[n] + ' ';
-                if (ctx.measureText(test).width > maxWidth && n > 0) {
-                    ctx.fillText(line.trim(), x, currentY);
-                    line = words[n] + ' ';
-                    currentY += lineHeight;
-                } else line = test;
-            }
-            ctx.fillText(line.trim(), x, currentY);
-            ctx.textAlign = 'left';
-            return currentY + lineHeight;
-        }
-
-        function desenharArte(incluirGuias = true) {
+    function desenhar() {
+        try {
             const fmtKey = document.getElementById('formato-arte').value;
-            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
-            document.getElementById('badge-dimensao').innerText = fmtObj.badge;
-            document.getElementById('descricao-formato').innerText = fmtObj.desc;
+            const fmt = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
+            document.getElementById('badge-dimensao').textContent = fmt.badge;
+            document.getElementById('desc-formato').textContent = fmt.desc;
 
             const canvas = document.getElementById('canvas-arte');
             const ctx = canvas.getContext('2d');
-            canvas.width = fmtObj.w; canvas.height = fmtObj.h;
+            canvas.width = fmt.w;
+            canvas.height = fmt.h;
             const W = canvas.width, H = canvas.height;
 
-            const primaria = document.getElementById('cor-primaria').value;
+            const fundo = document.getElementById('cor-primaria').value;
             const destaque = document.getElementById('cor-destaque').value;
-            const tom = document.getElementById('marca-tom').value;
-            const nome = (document.getElementById('marca-nome').value || 'ED branding Digital').trim();
+            const marca = (document.getElementById('marca-nome').value || 'ED branding Digital').trim();
             const arroba = (document.getElementById('marca-arroba').value || '@edbrandingdigital').trim();
-            const contato = (document.getElementById('marca-contato').value || '').trim();
 
-            atualizarDestaquesPaleta(primaria, destaque);
-            const layout = resolverConfiguracaoLayout(fmtKey, tom);
-            const claro = isCorClara(primaria);
-            const corTexto = claro ? '#0f172a' : '#ffffff';
-            const corSub = claro ? '#334155' : '#cbd5e1';
+            document.getElementById('amostra-fundo').style.background = fundo;
+            document.getElementById('amostra-destaque').style.background = destaque;
+            document.getElementById('hex-primaria').textContent = fundo.toUpperCase();
+            document.getElementById('hex-destaque').textContent = destaque.toUpperCase();
+            document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('swatch-on', b.dataset.f.toLowerCase() === fundo.toLowerCase()));
+            document.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('swatch-on', b.dataset.d.toLowerCase() === destaque.toLowerCase()));
 
-            if (layout.estiloFundo === 'gradiente') {
-                const g = ctx.createLinearGradient(0, 0, W, H);
-                g.addColorStop(0, primaria);
-                g.addColorStop(1, claro ? '#e2e8f0' : '#020617');
-                ctx.fillStyle = g;
-            } else ctx.fillStyle = primaria;
+            const claro = corClara(fundo);
+            const txtMain = claro ? '#0f172a' : '#ffffff';
+            const txtSub = claro ? '#334155' : '#cbd5e1';
+
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, fundo);
+            grad.addColorStop(1, claro ? '#e2e8f0' : '#020617');
+            ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
             ctx.fillStyle = destaque;
             ctx.fillRect(0, 0, W, 18);
 
-            const isVertical = H > W, isAvatar = fmtKey === 'perfil_avatar';
-            const pad = Math.round(W * (isVertical ? 0.10 : 0.08));
+            const isVert = H > W;
+            const pad = Math.round(W * 0.08);
+            const pos = modo === 'manual'
+                ? document.getElementById('logo-posicao').value
+                : (isVert ? 'centro' : 'topo_esq');
+            const tamMap = { pequeno: 0.75, medio: 1, grande: 1.25 };
+            const escala = modo === 'manual' ? (tamMap[document.getElementById('logo-tamanho').value] || 1) : 1;
 
-            if (layout.estiloFundo === 'card' && !isAvatar) {
-                ctx.strokeStyle = destaque; ctx.lineWidth = 5;
-                ctx.strokeRect(pad * 0.65, pad * 0.65, W - pad * 1.3, H - pad * 1.3);
-            }
+            let align = 'left', anchorX = pad;
+            if (pos === 'centro') { align = 'center'; anchorX = W / 2; }
+            else if (pos === 'topo_dir') { align = 'right'; anchorX = W - pad; }
 
-            if (isAvatar) {
-                ctx.textAlign = 'center';
-                let yAv = H * 0.23;
+            let y = pos === 'centro' ? Math.round(H * 0.24) : (pad + (isVert ? 90 : 25));
+
+            const drawLogo = (yPos, al) => {
                 if (logoImg) {
-                    const maxD = 250 * layout.escalaLogo;
-                    const r = Math.min(maxD / logoImg.width, maxD / logoImg.height);
+                    const maxW = 240 * escala, maxH = 110 * escala;
+                    const r = Math.min(maxW / logoImg.width, maxH / logoImg.height);
                     const lw = logoImg.width * r, lh = logoImg.height * r;
-                    ctx.drawImage(logoImg, (W - lw) / 2, yAv, lw, lh);
-                    yAv += lh + 45;
-                } else {
-                    const rad = 95 * layout.escalaLogo;
-                    ctx.fillStyle = destaque;
-                    ctx.beginPath(); ctx.arc(W / 2, yAv + rad, rad, 0, Math.PI * 2); ctx.fill();
-                    ctx.fillStyle = isCorClara(destaque) ? '#0f172a' : '#ffffff';
-                    ctx.font = `bold ${Math.round(60 * layout.escalaLogo)}px sans-serif`;
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('ED', W / 2, yAv + rad);
-                    yAv += rad * 2 + 40;
+                    let dx = pad;
+                    if (al === 'center') dx = (W - lw) / 2;
+                    if (al === 'right') dx = W - pad - lw;
+                    ctx.drawImage(logoImg, dx, yPos, lw, lh);
+                    return lh + 30;
                 }
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = corTexto;
-                ctx.font = `bold ${Math.round(52 * layout.escalaFonte)}px sans-serif`;
-                ctx.fillText(nome, W / 2, yAv);
+                const s = 80 * escala;
+                let dx = pad;
+                if (al === 'center') dx = (W - s) / 2;
+                if (al === 'right') dx = W - pad - s;
                 ctx.fillStyle = destaque;
-                ctx.font = '600 28px sans-serif';
-                ctx.fillText(arroba, W / 2, yAv + 68);
+                ctx.beginPath();
+                ctx.roundRect(dx, yPos, s, s, 16);
+                ctx.fill();
+                ctx.fillStyle = corClara(destaque) ? '#0f172a' : '#ffffff';
+                ctx.font = `bold ${Math.round(34 * escala)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('ED', dx + s / 2, yPos + s / 2);
                 ctx.textAlign = 'left';
-            } else {
-                let alignMode = 'left', anchorX = pad;
-                if (layout.posLogo === 'centro') { alignMode = 'center'; anchorX = W / 2; }
-                else if (layout.posLogo === 'topo_dir') { alignMode = 'right'; anchorX = W - pad; }
-
-                // Se estiver centralizado, posiciona o bloco principal mais no centro vertical também
-                let cursorY = pad + (isVertical ? 110 : 25);
-                if (layout.posLogo === 'centro') {
-                    cursorY = Math.round(H * 0.26);
-                }
-
-                const desenharLogo = (yPos, align) => {
-                    if (logoImg) {
-                        const maxW = 260 * layout.escalaLogo, maxH = 120 * layout.escalaLogo;
-                        const r = Math.min(maxW / logoImg.width, maxH / logoImg.height);
-                        const lw = logoImg.width * r, lh = logoImg.height * r;
-                        let dx = pad;
-                        if (align === 'center') dx = (W - lw) / 2;
-                        if (align === 'right') dx = W - pad - lw;
-                        ctx.drawImage(logoImg, dx, yPos, lw, lh);
-                        return lh + 35;
-                    } else {
-                        const s = 84 * layout.escalaLogo;
-                        let dx = pad;
-                        if (align === 'center') dx = (W - s) / 2;
-                        if (align === 'right') dx = W - pad - s;
-                        ctx.fillStyle = destaque;
-                        ctx.beginPath(); ctx.roundRect(dx, yPos, s, s, 18); ctx.fill();
-                        ctx.fillStyle = isCorClara(destaque) ? '#0f172a' : '#ffffff';
-                        ctx.font = `bold ${Math.round(36 * layout.escalaLogo)}px sans-serif`;
-                        ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-                        ctx.fillText('ED', dx + s / 2, yPos + s / 2);
-                        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-                        return s + 30;
-                    }
-                };
-
-                if (layout.posLogo !== 'rodape') cursorY += desenharLogo(cursorY, alignMode);
-
                 ctx.textBaseline = 'top';
-                ctx.fillStyle = destaque;
-                ctx.font = 'bold 26px sans-serif';
-                ctx.textAlign = alignMode;
-                ctx.fillText(`${nome.toUpperCase()} • ${(estadoArte.etiqueta || 'DESTAQUE').toUpperCase()}`, anchorX, cursorY);
-                cursorY += 46;
-
-                let lx = pad;
-                if (alignMode === 'center') lx = (W - 110) / 2;
-                if (alignMode === 'right') lx = W - pad - 110;
-                ctx.fillStyle = destaque; ctx.fillRect(lx, cursorY, 110, 6);
-                cursorY += 36;
-
-                ctx.fillStyle = corTexto;
-                ctx.font = `bold ${Math.round((isVertical ? 54 : 50) * layout.escalaFonte)}px sans-serif`;
-                cursorY = wrapText(ctx, estadoArte.titulo, anchorX, cursorY, W - pad * 2, Math.round((isVertical ? 70 : 64) * layout.escalaFonte), alignMode) + 18;
-
-                if (estadoArte.subtitulo) {
-                    ctx.fillStyle = corSub;
-                    ctx.font = `500 ${Math.round((isVertical ? 32 : 29) * layout.escalaFonte)}px sans-serif`;
-                    wrapText(ctx, estadoArte.subtitulo, anchorX, cursorY, W - pad * 2, Math.round((isVertical ? 44 : 40) * layout.escalaFonte), alignMode);
-                }
-
-                if (layout.posLogo === 'rodape') desenharLogo(H - pad - (isVertical ? 235 : 175), 'left');
-
-                const fy = H - pad - (isVertical ? 100 : 35);
-                ctx.fillStyle = claro ? 'rgba(15,23,42,0.15)' : 'rgba(255,255,255,0.16)';
-                ctx.fillRect(pad, fy - 22, W - pad * 2, 2);
-                ctx.textAlign = 'left';
-                ctx.fillStyle = corSub; ctx.font = '600 26px sans-serif';
-                ctx.fillText(arroba, pad, fy);
-                const dir = contato || fmtObj.badge;
-                ctx.fillStyle = destaque; ctx.font = 'bold 24px sans-serif';
-                ctx.fillText(dir, W - pad - ctx.measureText(dir).width, fy);
-            }
-
-            if (incluirGuias && document.getElementById('mostrar-guias').checked) {
-                ctx.save(); ctx.setLineDash([12, 10]);
-                ctx.strokeStyle = claro ? 'rgba(15,23,42,0.45)' : 'rgba(255,255,255,0.45)';
-                ctx.lineWidth = 3;
-                if (isAvatar) { ctx.beginPath(); ctx.arc(W / 2, H / 2, W / 2 - 24, 0, Math.PI * 2); ctx.stroke(); }
-                else if (isVertical) ctx.strokeRect(24, H * 0.14, W - 48, H * 0.72);
-                ctx.restore();
-            }
-        }
-
-        function adicionarMensagemChat(autor, texto, imgUrl = '') {
-            const box = document.getElementById('chat-mensagens');
-            const isUser = autor === 'Você';
-            const div = document.createElement('div');
-            div.style.cssText = isUser
-                ? 'background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:10px;margin-left:20px;color:#d1fae5;line-height:1.45;'
-                : 'background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-right:20px;color:#e2e8f0;line-height:1.45;';
-            const imgHtml = imgUrl ? `<img src="${imgUrl}" alt="Referência" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin-top:6px;display:block;border:1px solid #334155;">` : '';
-            div.innerHTML = `<strong style="color:#34d399;">${autor}:</strong> ${texto}${imgHtml}`;
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function enviarSugestao(t) { document.getElementById('chat-input').value = t; processarBriefingChat(new Event('submit')); }
-
-        async function processarBriefingChat(e) {
-            e.preventDefault();
-            const input = document.getElementById('chat-input');
-            const msg = input.value.trim();
-            const temFoto = Boolean(refChatBase64);
-            if (!msg && !temFoto) return;
-
-            const textoUsuario = msg || 'Crie uma arte inspirada nesta foto de referência usando minha marca.';
-            const fotoUrl = refChatDataUrl, fotoB64 = refChatBase64, fotoMime = refChatMime;
-            adicionarMensagemChat('Você', textoUsuario, fotoUrl);
-            input.value = '';
-            removerAnexoChat();
-
-            const lower = textoUsuario.toLowerCase();
-            if (lower.includes('story') || lower.includes('stories') || lower.includes('reels')) document.getElementById('formato-arte').value = 'story_9_16';
-            else if (lower.includes('4:5') || lower.includes('feed')) document.getElementById('formato-arte').value = 'feed_4_5';
-            else if (lower.includes('perfil')) document.getElementById('formato-arte').value = 'perfil_avatar';
-            else if (lower.includes('whats')) document.getElementById('formato-arte').value = 'whats_quadrado';
-
-            if (lower.includes('centro') || lower.includes('centraliz')) {
-                setModoLayout('manual');
-                document.getElementById('logo-posicao').value = 'centro';
-                desenharArte(true);
-            } else if (lower.includes('rodape') || lower.includes('rodapé')) {
-                setModoLayout('manual');
-                document.getElementById('logo-posicao').value = 'rodape';
-                desenharArte(true);
-            } else if (lower.includes('topo direito') || lower.includes('direita')) {
-                setModoLayout('manual');
-                document.getElementById('logo-posicao').value = 'topo_dir';
-                desenharArte(true);
-            } else if (lower.includes('topo esquerdo') || lower.includes('esquerda')) {
-                setModoLayout('manual');
-                document.getElementById('logo-posicao').value = 'topo_esq';
-                desenharArte(true);
-            }
-
-            const apiKey = document.getElementById('gemini-api-key').value.trim();
-            const nomeMarca = document.getElementById('marca-nome').value || 'ED branding Digital';
-            const tomMarca = document.getElementById('marca-tom').value;
-
-            if (apiKey) {
-                try {
-                    const parts = [{
-                        text: `Marca: "${nomeMarca}", Tom: "${tomMarca}". Arte atual: etiqueta="${estadoArte.etiqueta}", titulo="${estadoArte.titulo}", subtitulo="${estadoArte.subtitulo}". Mensagem do usuário: "${textoUsuario}". Responda APENAS em JSON válido: {"etiqueta":"","titulo":"","subtitulo":"","resposta_chat":""}`
-                    }];
-                    if (fotoB64) parts.push({ inline_data: { mime_type: fotoMime, data: fotoB64 } });
-                    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }] })
-                    });
-                    const data = await resp.json();
-                    const bruto = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim().replace(/^```json\s*|\s*```$/g, '');
-                    const parsed = JSON.parse(bruto);
-                    if (parsed.etiqueta) estadoArte.etiqueta = parsed.etiqueta;
-                    if (parsed.titulo) estadoArte.titulo = parsed.titulo;
-                    if (parsed.subtitulo) estadoArte.subtitulo = parsed.subtitulo;
-                    desenharArte(true);
-                    registrarNoHistorico(fotoB64 ? 'Foto referência' : 'Conversa IA');
-                    adicionarMensagemChat('ED branding Digital IA', parsed.resposta_chat || 'Arte atualizada! O que mais quer ajustar?');
-                    return;
-                } catch {}
-            }
-
-            if (/^(oi|olá|ola|bom dia|boa tarde|boa noite|tudo bem)\b/i.test(textoUsuario) && !temFoto) {
-                adicionarMensagemChat('ED branding Digital IA', `Oi! Tudo bem? Estou com as referências da <strong>${nomeMarca}</strong> prontas. Sobre o que vamos criar hoje?`);
-                return;
-            }
-
-            let assunto = textoUsuario.replace(/^(cria|faz|faça|gera|monta|quero)\s+(um|uma)?\s*(post|arte|story|imagem)?\s*(sobre|de|para|com)?\s*/i, '').trim() || 'Novidades da marca';
-            assunto = assunto.charAt(0).toUpperCase() + assunto.slice(1);
-
-            estadoArte.etiqueta = temFoto ? 'REFERÊNCIA VISUAL' : tomMarca.toUpperCase();
-            estadoArte.titulo = assunto;
-            estadoArte.subtitulo = temFoto
-                ? `Composição inspirada na foto enviada, aplicada na identidade de ${nomeMarca}.`
-                : `Conteúdo montado para ${nomeMarca} com foco em clareza e resultado.`;
-
-            desenharArte(true);
-            registrarNoHistorico(temFoto ? 'Foto referência' : 'Gerado no chat');
-            adicionarMensagemChat('ED branding Digital IA', `Pronto! Montei a arte com o título <strong>"${estadoArte.titulo}"</strong> e salvei no histórico. Quer mudar a posição ou ajustar o texto?`);
-        }
-
-        function getHistorico() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
-        function setHistorico(l) { localStorage.setItem(STORAGE_KEY, JSON.stringify(l)); renderHistorico(); }
-
-        function registrarNoHistorico(origem = 'Salvo') {
-            desenharArte(false);
-            const canvas = document.getElementById('canvas-arte');
-            const fmtKey = document.getElementById('formato-arte').value;
-            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
-            const item = {
-                id: Date.now(), data: new Date().toLocaleString('pt-BR'), origem, modoLayout,
-                formatoKey: fmtKey, formatoBadge: fmtObj.badge,
-                logoPosicao: document.getElementById('logo-posicao').value,
-                logoTamanho: document.getElementById('logo-tamanho').value,
-                corPrimaria: document.getElementById('cor-primaria').value,
-                corDestaque: document.getElementById('cor-destaque').value,
-                estiloFundo: document.getElementById('estilo-fundo').value,
-                tamanhoFonte: document.getElementById('tamanho-fonte').value,
-                nome: document.getElementById('marca-nome').value,
-                arroba: document.getElementById('marca-arroba').value,
-                contato: document.getElementById('marca-contato').value,
-                tom: document.getElementById('marca-tom').value,
-                estadoArte: { ...estadoArte }, logoDataUrl, previewPng: canvas.toDataURL('image/png')
+                return s + 28;
             };
-            desenharArte(true);
-            const lista = getHistorico(); lista.unshift(item); if (lista.length > 30) lista.length = 30;
-            setHistorico(lista);
+
+            if (pos !== 'rodape') y += drawLogo(y, align);
+
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = destaque;
+            ctx.font = 'bold 24px sans-serif';
+            ctx.textAlign = align;
+            ctx.fillText(`${marca.toUpperCase()} • ${arte.tag}`, anchorX, y);
+            y += 42;
+
+            ctx.fillStyle = txtMain;
+            ctx.font = `bold ${isVert ? 52 : 48}px sans-serif`;
+            y = escreverLinhas(ctx, arte.titulo, anchorX, y, W - pad * 2, isVert ? 66 : 60, align) + 14;
+
+            ctx.fillStyle = txtSub;
+            ctx.font = `500 ${isVert ? 30 : 28}px sans-serif`;
+            escreverLinhas(ctx, arte.subtitulo, anchorX, y, W - pad * 2, isVert ? 42 : 38, align);
+
+            if (pos === 'rodape') drawLogo(H - pad - (isVert ? 210 : 155), 'left');
+
+            const fy = H - pad - (isVert ? 80 : 25);
+            ctx.textAlign = 'left';
+            ctx.fillStyle = txtSub;
+            ctx.font = '600 24px sans-serif';
+            ctx.fillText(arroba, pad, fy);
+            ctx.fillStyle = destaque;
+            ctx.fillText(fmt.badge, W - pad - ctx.measureText(fmt.badge).width, fy);
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    function addMsg(quem, texto, foto) {
+        const box = document.getElementById('chat-box');
+        const isUser = quem === 'Você';
+        const div = document.createElement('div');
+        div.style.cssText = isUser
+            ? 'background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.35);border-radius:10px;padding:10px;margin-left:18px;color:#d1fae5;line-height:1.45;'
+            : 'background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-right:18px;color:#e2e8f0;line-height:1.45;';
+        const imgTag = foto ? `<img src="${foto}" alt="Ref" style="width:84px;height:84px;object-fit:cover;border-radius:8px;margin-top:6px;display:block;">` : '';
+        div.innerHTML = `<strong style="color:#34d399;">${quem}:</strong> ${texto}${imgTag}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function executarCriacao(textoUsuario, fotoEnviada) {
+        const limpo = textoUsuario.trim() || 'Criação inspirada na foto de referência';
+        addMsg('Você', limpo, fotoEnviada);
+
+        const low = limpo.toLowerCase();
+        if (low.includes('story')) document.getElementById('formato-arte').value = 'story_9_16';
+        else if (low.includes('4:5') || low.includes('feed')) document.getElementById('formato-arte').value = 'feed_4_5';
+        else if (low.includes('perfil')) document.getElementById('formato-arte').value = 'perfil_avatar';
+
+        if (low.includes('centro') || low.includes('centraliz')) {
+            window.setModo('manual');
+            document.getElementById('logo-posicao').value = 'centro';
+        } else if (low.includes('rodape') || low.includes('rodapé')) {
+            window.setModo('manual');
+            document.getElementById('logo-posicao').value = 'rodape';
         }
 
-        function baixarPNGesalvar() {
-            desenharArte(false);
-            const canvas = document.getElementById('canvas-arte');
-            const link = document.createElement('a');
-            link.download = `ed-branding-digital-${document.getElementById('formato-arte').value}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            registrarNoHistorico('PNG baixado');
-        }
+        const marca = document.getElementById('marca-nome').value || 'ED branding Digital';
+        const tema = limpo.replace(/^(cria|faz|faça|gera|monta|quero)\s+(um|uma)?\s*(post|arte|story)?\s*(sobre|de|para)?\s*/i, '').trim() || 'Posicionamento digital';
 
-        function carregarItemHistorico(id) {
-            const item = getHistorico().find(x => x.id === id);
-            if (!item) return;
-            setModoLayout(item.modoLayout || 'auto');
-            document.getElementById('formato-arte').value = item.formatoKey || 'feed_4_5';
-            document.getElementById('logo-posicao').value = item.logoPosicao || 'topo_esq';
-            document.getElementById('logo-tamanho').value = item.logoTamanho || 'medio';
-            document.getElementById('cor-primaria').value = item.corPrimaria || '#0f172a';
-            document.getElementById('cor-destaque').value = item.corDestaque || '#10b981';
-            document.getElementById('estilo-fundo').value = item.estiloFundo || 'gradiente';
-            document.getElementById('tamanho-fonte').value = item.tamanhoFonte || '1';
-            document.getElementById('marca-nome').value = item.nome || 'ED branding Digital';
-            document.getElementById('marca-arroba').value = item.arroba || '@edbrandingdigital';
-            document.getElementById('marca-contato').value = item.contato || '';
-            document.getElementById('marca-tom').value = item.tom || 'Profissional e direto';
-            if (item.estadoArte) estadoArte = { ...item.estadoArte };
-            if (item.logoDataUrl) {
-                logoDataUrl = item.logoDataUrl;
-                const img = new Image(); img.onload = () => { logoImg = img; desenharArte(true); }; img.src = logoDataUrl;
-            } else removerLogo();
-        }
+        arte = {
+            tag: fotoEnviada ? 'REFERÊNCIA APLICADA' : 'ED BRANDING DIGITAL',
+            titulo: tema.charAt(0).toUpperCase() + tema.slice(1),
+            subtitulo: fotoEnviada
+                ? `Estilo inspirado na foto enviada, adaptado para ${marca}.`
+                : `Conteúdo estratégico montado para ${marca} gerar resultado.`
+        };
 
-        function excluirItemHistorico(id) { setHistorico(getHistorico().filter(x => x.id !== id)); }
-        function limparHistorico() { if (confirm('Apagar todo o histórico?')) setHistorico([]); }
-        function exportarHistoricoJSON() {
-            const blob = new Blob([JSON.stringify(getHistorico(), null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob); const a = document.createElement('a');
-            a.href = url; a.download = 'historico-ed-branding-digital.json'; a.click(); URL.revokeObjectURL(url);
-        }
-        document.getElementById('input-importar-json').addEventListener('change', (e) => {
-            const f = e.target.files[0]; if (!f) return;
-            const r = new FileReader(); r.onload = (ev) => {
-                try { const d = JSON.parse(ev.target.result); if (Array.isArray(d)) setHistorico(d); } catch {}
-            }; r.readAsText(f);
+        desenhar();
+        salvarHistorico();
+        addMsg('ED branding Digital IA', `Pronto! Montei a arte com <strong>"${arte.titulo}"</strong>. Quer ajustar a posição ou mudar o texto?`);
+    }
+
+    window.usarAtalho = function(texto) {
+        const foto = refUrl;
+        document.getElementById('chat-input').value = '';
+        window.limparAnexo();
+        executarCriacao(texto, foto);
+    };
+
+    document.getElementById('form-chat').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('chat-input');
+        const txt = inp.value.trim();
+        const foto = refUrl;
+        if (!txt && !foto) return;
+        inp.value = '';
+        window.limparAnexo();
+        executarCriacao(txt, foto);
+    });
+
+    function getHist() {
+        try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+    }
+
+    function salvarHistorico() {
+        const canvas = document.getElementById('canvas-arte');
+        const lista = getHist();
+        lista.unshift({
+            id: Date.now(),
+            data: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+            titulo: arte.titulo,
+            png: canvas.toDataURL('image/png')
         });
+        if (lista.length > 20) lista.length = 20;
+        localStorage.setItem(KEY, JSON.stringify(lista));
+        renderHist();
+    }
 
-        function renderHistorico() {
-            const lista = getHistorico(), el = document.getElementById('lista-historico');
-            document.getElementById('contador-historico').innerText = lista.length;
-            if (!lista.length) { el.innerHTML = '<p style="font-size:11px;color:#64748b;text-align:center;padding:14px;">Nenhuma arte salva ainda.</p>'; return; }
-            el.innerHTML = lista.map(item => `
-                <div style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center;">
-                    <img src="${item.previewPng}" alt="Prévia" style="width:38px;height:48px;object-fit:cover;border-radius:6px;">
-                    <div style="min-width:0;flex:1;">
-                        <div style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.estadoArte?.titulo || item.nome}</div>
-                        <div style="font-size:10px;color:#64748b;">${item.data} • ${item.formatoBadge}</div>
-                        <div style="display:flex;gap:6px;margin-top:4px;">
-                            <button onclick="carregarItemHistorico(${item.id})" class="bf-btn-sec" style="padding:2px 7px;font-size:10px;">Reabrir</button>
-                            <button onclick="excluirItemHistorico(${item.id})" style="background:none;border:none;color:#fb7185;font-size:10px;cursor:pointer;">Excluir</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+    window.baixarPNG = function() {
+        const canvas = document.getElementById('canvas-arte');
+        const a = document.createElement('a');
+        a.download = 'ed-branding-digital.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+    };
+
+    function renderHist() {
+        const lista = getHist();
+        document.getElementById('hist-count').textContent = lista.length;
+        const el = document.getElementById('hist-lista');
+        if (!lista.length) {
+            el.innerHTML = '<p style="font-size:11px;color:#64748b;text-align:center;margin:8px 0;">Nenhuma arte gerada ainda.</p>';
+            return;
         }
+        el.innerHTML = lista.map(item => `
+            <div style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center;">
+                <img src="${item.png}" alt="Arte" style="width:36px;height:46px;object-fit:cover;border-radius:6px;">
+                <div style="min-width:0;flex:1;">
+                    <div style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.titulo}</div>
+                    <div style="font-size:10px;color:#64748b;">${item.data}</div>
+                </div>
+            </div>
+        `).join('');
+    }
 
-        montarPaletas();
-        desenharArte(true);
-        renderHistorico();
-    </script>
+    montarCores();
+    desenhar();
+    renderHist();
+})();
+</script>
 </body>
 </html>
