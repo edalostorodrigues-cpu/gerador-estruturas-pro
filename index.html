@@ -1,40 +1,517 @@
-<!-- CHAT INTERATIVO DE CONVERSAÇÃO -->
-                <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                                3. Chat Interativo com a IA
-                            </h2>
-                            <p id="status-digitando" class="text-[11px] text-slate-400">Online • Converse e peça ajustes na arte</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandFlow IA — Briefing Conversacional & Estúdio de Marca</title>
+    <meta name="description" content="Defina as referências da sua marca, converse com a IA enviando texto ou foto de inspiração e gere artes prontas com histórico.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .ad-box {
+            background: #0f172a;
+            border: 1px dashed #334155;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .swatch-btn {
+            transition: transform 0.12s ease;
+        }
+        .swatch-btn:hover {
+            transform: scale(1.08);
+        }
+        .swatch-active {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+    <header class="border-b border-slate-800 bg-slate-900/95 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-emerald-400 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm">BRAND</span>
+                <span class="font-bold text-lg tracking-tight">Flow<span class="text-emerald-400">IA</span></span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <span id="badge-dimensao" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 px</span>
+                <span id="badge-modo-layout" class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-full font-semibold">Posição: IA Automático</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- Espaço AdSense Topo -->
+        <div class="ad-box w-full h-20 rounded-xl mb-6">
+            <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (TOPO) -->
+            Espaço de Anúncio Automático (Topo)
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- COLUNA 1: REFERÊNCIAS FIXAS DA MARCA (4 colunas) -->
+            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div>
+                    <h1 class="text-lg font-bold text-white">1. Referências da Marca</h1>
+                    <p class="text-xs text-slate-400 mt-0.5">Base fixa que a IA usa para montar suas artes.</p>
+                </div>
+
+                <!-- Formato / Tamanho -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">Formato da Imagem</label>
+                    <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <option value="feed_4_5">Feed Instagram — Sem corte na grade (1080 × 1350 • 4:5)</option>
+                        <option value="story_9_16">Story / Reels — Tela cheia (1080 × 1920 • 9:16)</option>
+                        <option value="whats_quadrado">WhatsApp / Feed Quadrado (1080 × 1080 • 1:1)</option>
+                        <option value="whats_status">WhatsApp Status (1080 × 1920 • 9:16)</option>
+                        <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
+                    </select>
+                </div>
+
+                <!-- Cores Visuais -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-200">Cor Principal (Fundo)</label>
+                            <div class="flex items-center gap-1.5">
+                                <span id="amostra-fundo" class="w-5 h-5 rounded border border-white/40 inline-block" style="background:#0f172a"></span>
+                                <span id="hex-primaria" class="text-[11px] font-mono text-slate-300">#0F172A</span>
+                                <input type="color" id="cor-primaria" value="#0f172a" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                            </div>
                         </div>
-                        <button type="button" onclick="toggleConfigApi()" class="text-[11px] text-slate-400 hover:text-emerald-300 underline cursor-pointer">
-                            Chave Gemini
+                        <div id="paleta-fundo" class="grid grid-cols-8 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-200">Cor de Destaque</label>
+                            <div class="flex items-center gap-1.5">
+                                <span id="amostra-destaque" class="w-5 h-5 rounded border border-white/40 inline-block" style="background:#10b981"></span>
+                                <span id="hex-destaque" class="text-[11px] font-mono text-slate-300">#10B981</span>
+                                <input type="color" id="cor-destaque" value="#10b981" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                            </div>
+                        </div>
+                        <div id="paleta-destaque" class="grid grid-cols-8 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Posição: IA Automático vs Manual (CORRIGIDO) -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-200">Posição dos Elementos</span>
+                        <div class="flex bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-[11px]">
+                            <button type="button" id="btn-modo-auto" onclick="setModoLayout('auto')" class="px-2.5 py-1 rounded-md font-bold bg-emerald-400 text-slate-950 cursor-pointer">
+                                IA Automático
+                            </button>
+                            <button type="button" id="btn-modo-manual" onclick="setModoLayout('manual')" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 cursor-pointer">
+                                Manual
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="texto-modo-explicacao" class="text-[11px] text-emerald-300/90">
+                        IA Automático: a IA organiza logo, título e subtítulo conforme o formato.
+                    </p>
+
+                    <div id="controles-manuais" class="hidden space-y-2 pt-2 border-t border-slate-800">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Posição do Logo/Texto</label>
+                                <select id="logo-posicao" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="topo_esq">Topo Esquerdo</option>
+                                    <option value="centro">Centralizado</option>
+                                    <option value="topo_dir">Topo Direito</option>
+                                    <option value="rodape">Logo no Rodapé</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Tamanho do Logo</label>
+                                <select id="logo-tamanho" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="pequeno">Compacto</option>
+                                    <option value="medio" selected>Médio</option>
+                                    <option value="grande">Grande</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Estilo de Fundo</label>
+                                <select id="estilo-fundo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="gradiente">Degradê</option>
+                                    <option value="solido">Cor Sólida</option>
+                                    <option value="card">Moldura</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Tamanho da Fonte</label>
+                                <select id="tamanho-fonte" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="0.85">Compacto</option>
+                                    <option value="1" selected>Padrão</option>
+                                    <option value="1.18">Grande</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logo da Marca -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Seu Logo</label>
+                        <button type="button" onclick="removerLogo()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">Remover</button>
+                    </div>
+                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-800 border border-slate-700 rounded-xl p-1 cursor-pointer">
+                </div>
+
+                <!-- Identificação Fixa -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nome da Marca</label>
+                        <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tom de Voz</label>
+                        <select id="marca-tom" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                            <option value="Profissional e direto">Profissional</option>
+                            <option value="Próximo e humano">Humano</option>
+                            <option value="Autoridade e educativo">Educativo</option>
+                            <option value="Comercial e persuasivo">Comercial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">@Instagram / Site</label>
+                        <input type="text" id="marca-arroba" value="@suamarca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">WhatsApp / Contato</label>
+                        <input type="text" id="marca-contato" placeholder="(51) 99999-9999" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUNA 2: CONVERSA COM A IA PARA CRIAR A ARTE (4 colunas) -->
+            <section class="lg:col-span-4 bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div>
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                                2. Converse com a IA
+                            </h2>
+                            <p id="status-digitando" class="text-[11px] text-slate-400">Explique o que quer montar ou anexe uma foto de referência</p>
+                        </div>
+                        <button type="button" onclick="toggleConfigApi()" class="text-[11px] text-emerald-300 hover:underline cursor-pointer">
+                            API Gemini
                         </button>
                     </div>
 
                     <div id="box-api-gemini" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
-                        <label class="block text-[10px] uppercase text-slate-400">API Key Google AI Studio (opcional para conversa e textos com IA)</label>
+                        <label class="block text-[10px] uppercase text-slate-400">Chave API Google AI Studio (opcional para ler fotos e gerar textos avançados)</label>
                         <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
                     </div>
 
-                    <div id="chat-mensagens" class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-52 overflow-y-auto space-y-2.5 text-xs">
-                        <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-slate-200 leading-relaxed">
-                            <span class="font-bold text-emerald-400">IA:</span> Oi! Tudo bem por aí? Já montei uma prévia da tua arte. Vamos ajustando juntos até ficar do teu jeito — o que queres testar ou mudar primeiro?
+                    <!-- Histórico da Conversa -->
+                    <div id="chat-mensagens" class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-[370px] overflow-y-auto space-y-3 text-xs">
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-slate-200 leading-relaxed">
+                            <span class="font-bold text-emerald-400">IA Criativa:</span> Olá! Já peguei as referências da sua marca ao lado (cores, logo e formato).
+                            <br><br>Me conta: <strong>o que você quer montar hoje?</strong>
+                            <br>Você pode escrever sua ideia (ex: <em>"cria um post sobre 3 erros que fazem perder clientes"</em>) ou <strong>anexar uma foto de exemplo</strong> clicando no clipe abaixo para eu criar algo semelhante com a identidade da sua marca!
                         </div>
                     </div>
 
+                    <!-- Prévia da foto de referência anexada no chat -->
+                    <div id="preview-anexo-chat" class="hidden bg-slate-950 border border-emerald-500/40 rounded-xl p-2 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img id="img-anexo-thumb" src="" alt="Referência" class="w-10 h-10 object-cover rounded-lg border border-slate-700">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-semibold text-emerald-300 truncate">Foto de referência anexada</p>
+                                <p class="text-[10px] text-slate-400 truncate" id="nome-anexo-chat">imagem.jpg</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removerAnexoChat()" class="text-xs text-rose-400 hover:text-rose-300 px-2 cursor-pointer">✕</button>
+                    </div>
+                </div>
+
+                <!-- Caixa de Envio do Briefing -->
+                <div class="space-y-2 pt-1">
                     <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="enviarSugestao('Oi, vamos ajustar essa arte juntos?')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Conversar</button>
-                        <button type="button" onclick="enviarSugestao('Deixa mais chamativo e muda para Story')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Mais chamativo + Story</button>
-                        <button type="button" onclick="enviarSugestao('Acho que ficou escuro, clareia o fundo')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Clarear fundo</button>
-                        <button type="button" onclick="enviarSugestao('Cria um título curto e direto para mim')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Sugerir título</button>
+                        <button type="button" onclick="enviarSugestao('Cria um post educativo com 3 dicas práticas do meu nicho')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Post 3 dicas</button>
+                        <button type="button" onclick="enviarSugestao('Faz uma arte de oferta/chamada comercial direta')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Chamada comercial</button>
+                        <button type="button" onclick="enviarSugestao('Adapta essa mesma ideia para Story vertical')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Adaptar p/ Story</button>
                     </div>
 
-                    <form onsubmit="processarComandoChat(event)" class="flex gap-2">
-                        <input type="text" id="chat-input" placeholder="Fala comigo... Ex: muda o título para..., deixa em story, tá escuro..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
-                        <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-                            Enviar
+                    <form onsubmit="processarBriefingChat(event)" class="flex items-center gap-2">
+                        <label title="Anexar foto de inspiração/referência" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 p-2.5 rounded-xl cursor-pointer shrink-0">
+                            📎
+                            <input type="file" id="input-foto-referencia" accept="image/*" class="hidden">
+                        </label>
+                        <input type="text" id="chat-input" placeholder="Descreva o post ou peça ajustes na imagem..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl cursor-pointer shrink-0">
+                            Criar
                         </button>
                     </form>
                 </div>
+            </section>
+
+            <!-- COLUNA 3: ARTE MONTADA + HISTÓRICO (4 colunas) -->
+            <section class="lg:col-span-4 space-y-5">
+
+                <!-- Resultado Visual -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
+                        <div>
+                            <h2 class="text-base font-bold text-white">3. Arte Gerada</h2>
+                            <p id="descricao-formato" class="text-[11px] text-emerald-300">Feed 4:5 — sem corte na grade</p>
+                        </div>
+                        <button onclick="baixarPNGesalvar()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                            Baixar PNG + Salvar
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col items-center bg-slate-950 border border-slate-800 rounded-xl p-3">
+                        <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 310px;"></canvas>
+                        <div class="mt-2 flex items-center justify-between w-full text-[11px] text-slate-400 px-1">
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" id="mostrar-guias" checked class="accent-emerald-400">
+                                Guias de corte
+                            </label>
+                            <button type="button" onclick="registrarNoHistorico('Salvo manualmente')" class="text-emerald-300 hover:underline cursor-pointer">
+                                + Salvar no histórico
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Histórico do Usuário -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div>
+                            <h2 class="text-sm font-bold text-white">4. Histórico de Postagens</h2>
+                            <p class="text-[11px] text-slate-400">Clique em Reabrir para voltar e editar qualquer arte.</p>
+                        </div>
+                        <span id="contador-historico" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full font-semibold">0</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="exportarHistoricoJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">
+                            Exportar .JSON
+                        </button>
+                        <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-slate-700 cursor-pointer">
+                            Importar
+                            <input type="file" id="input-importar-json" accept="application/json" class="hidden">
+                        </label>
+                        <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-rose-800/60 cursor-pointer">
+                            Limpar
+                        </button>
+                    </div>
+
+                    <div id="lista-historico" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="ad-box w-full h-16 rounded-xl">
+                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (LATERAL / INFERIOR) -->
+                    Espaço de Anúncio Automático
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'brandflow_ia_historico_v5';
+        let logoImg = null;
+        let logoDataUrl = '';
+        let modoLayout = 'auto';
+
+        // Estado atual da arte montada pela conversa com a IA
+        let estadoArte = {
+            etiqueta: 'DESTAQUE',
+            titulo: 'Converse com a IA ao lado para montar sua primeira arte',
+            subtitulo: 'Descreva o que você precisa ou envie uma foto de inspiração para gerar o layout com sua marca.'
+        };
+
+        // Foto de referência anexada no chat
+        let refChatBase64 = '';
+        let refChatMime = '';
+        let refChatDataUrl = '';
+
+        const CORES_FUNDO = ['#0f172a', '#020617', '#1e1b4b', '#172554', '#064e3b', '#3f1d2e', '#27272a', '#ffffff'];
+        const CORES_DESTAQUE = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e', '#a855f7', '#fb923c', '#22c55e', '#0f172a'];
+
+        const FORMATOS = {
+            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem corte na grade do Instagram' },
+            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16 — área central segura' },
+            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'WhatsApp / Feed Quadrado 1:1' },
+            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'WhatsApp Status 9:16' },
+            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil — guia circular de recorte' }
+        };
+
+        const ESCALA_LOGO = { pequeno: 0.75, medio: 1, grande: 1.3 };
+
+        function montarPaletas() {
+            document.getElementById('paleta-fundo').innerHTML = CORES_FUNDO.map(hex => `
+                <button type="button" onclick="escolherCor('fundo', '${hex}')" data-fundo="${hex}"
+                    class="swatch-btn w-full h-6 rounded-md border border-white/25 cursor-pointer" style="background:${hex}" title="${hex}"></button>
+            `).join('');
+
+            document.getElementById('paleta-destaque').innerHTML = CORES_DESTAQUE.map(hex => `
+                <button type="button" onclick="escolherCor('destaque', '${hex}')" data-destaque="${hex}"
+                    class="swatch-btn w-full h-6 rounded-md border border-white/25 cursor-pointer" style="background:${hex}" title="${hex}"></button>
+            `).join('');
+        }
+
+        function escolherCor(tipo, hex) {
+            if (tipo === 'fundo') document.getElementById('cor-primaria').value = hex;
+            else document.getElementById('cor-destaque').value = hex;
+            desenharArte(true);
+        }
+
+        function atualizarDestaquesPaleta(primaria, destaque) {
+            document.getElementById('amostra-fundo').style.background = primaria;
+            document.getElementById('amostra-destaque').style.background = destaque;
+            document.getElementById('hex-primaria').innerText = primaria.toUpperCase();
+            document.getElementById('hex-destaque').innerText = destaque.toUpperCase();
+
+            document.querySelectorAll('[data-fundo]').forEach(btn => {
+                btn.classList.toggle('swatch-active', btn.dataset.fundo.toLowerCase() === primaria.toLowerCase());
+            });
+            document.querySelectorAll('[data-destaque]').forEach(btn => {
+                btn.classList.toggle('swatch-active', btn.dataset.destaque.toLowerCase() === destaque.toLowerCase());
+            });
+        }
+
+        // CORRIGIDO: Alternância entre IA Automático e Manual + atualização imediata
+        function setModoLayout(novoModo) {
+            modoLayout = novoModo;
+            const btnAuto = document.getElementById('btn-modo-auto');
+            const btnManual = document.getElementById('btn-modo-manual');
+            const controles = document.getElementById('controles-manuais');
+            const badge = document.getElementById('badge-modo-layout');
+            const explicacao = document.getElementById('texto-modo-explicacao');
+
+            if (modoLayout === 'auto') {
+                btnAuto.className = 'px-2.5 py-1 rounded-md font-bold bg-emerald-400 text-slate-950 cursor-pointer';
+                btnManual.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 cursor-pointer';
+                controles.classList.add('hidden');
+                badge.innerText = 'Posição: IA Automático';
+                explicacao.innerText = 'IA Automático: a IA organiza logo, título e subtítulo conforme o formato.';
+            } else {
+                btnManual.className = 'px-2.5 py-1 rounded-md font-bold bg-emerald-400 text-slate-950 cursor-pointer';
+                btnAuto.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 cursor-pointer';
+                controles.classList.remove('hidden');
+                badge.innerText = 'Posição: Manual';
+                explicacao.innerText = 'Manual: escolha abaixo onde o logo e os textos ficam posicionados.';
+            }
+            desenharArte(true);
+        }
+
+        function resolverConfiguracaoLayout(fmtKey, tom) {
+            if (modoLayout === 'manual') {
+                return {
+                    posLogo: document.getElementById('logo-posicao').value,
+                    escalaLogo: ESCALA_LOGO[document.getElementById('logo-tamanho').value] || 1,
+                    estiloFundo: document.getElementById('estilo-fundo').value,
+                    escalaFonte: parseFloat(document.getElementById('tamanho-fonte').value) || 1
+                };
+            }
+            const posLogo = (fmtKey === 'story_9_16' || fmtKey === 'whats_status') ? 'centro' : 'topo_esq';
+            const escalaLogo = fmtKey === 'perfil_avatar' ? 1.15 : 1;
+            const estiloFundo = tom === 'Comercial e persuasivo' ? 'card' : 'gradiente';
+            const escalaFonte = (fmtKey === 'story_9_16' || fmtKey === 'whats_status') ? 1.06 : 1;
+            return { posLogo, escalaLogo, estiloFundo, escalaFonte };
+        }
+
+        function isCorClara(hex) {
+            const c = hex.replace('#', '');
+            if (c.length !== 6) return false;
+            const r = parseInt(c.substr(0, 2), 16);
+            const g = parseInt(c.substr(2, 2), 16);
+            const b = parseInt(c.substr(4, 2), 16);
+            return ((0.299 * r + 0.587 * g + 0.114 * b) / 255) > 0.65;
+        }
+
+        // Eventos dos controles fixos
+        [
+            'formato-arte', 'logo-posicao', 'logo-tamanho', 'cor-primaria',
+            'cor-destaque', 'estilo-fundo', 'tamanho-fonte', 'marca-nome',
+            'marca-tom', 'marca-arroba', 'marca-contato', 'mostrar-guias'
+        ].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', () => desenharArte(true));
+            el.addEventListener('change', () => desenharArte(true));
+        });
+
+        function toggleConfigApi() {
+            document.getElementById('box-api-gemini').classList.toggle('hidden');
+        }
+
+        // Upload do Logo da Marca
+        document.getElementById('input-logo').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                logoDataUrl = ev.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    logoImg = img;
+                    desenharArte(true);
+                    adicionarMensagemChat('IA Criativa', 'Logo adicionado às referências da sua marca! Já atualizei a prévia ao lado.');
+                };
+                img.src = logoDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function removerLogo() {
+            logoImg = null;
+            logoDataUrl = '';
+            document.getElementById('input-logo').value = '';
+            desenharArte(true);
+        }
+
+        // Upload de Foto de Inspiração / Referência no Chat
+        document.getElementById('input-foto-referencia').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                refChatDataUrl = ev.target.result;
+                refChatMime = file.type || 'image/jpeg';
+                refChatBase64 = refChatDataUrl.split(',')[1] || '';
+
+                document.getElementById('img-anexo-thumb').src = refChatDataUrl;
+                document.getElementById('nome-anexo-chat').innerText = file.name;
+                document.getElementById('preview-anexo-chat').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function removerAnexoChat() {
+            refChatBase64 = '';
+            refChatMime = '';
+            refChatDataUrl = '';
+            document.getElementById('input-foto-referencia').value = '';
+            document.getElementById('preview-anexo-chat').classList.add('hidden');
+        }
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight, align = 'left') {
+            const words = (text || '').split(' ');
+            let line = '';
+            let currentY = y;
+            context.textAlign = align;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (context.measureText(testLine).width > maxWidth && n > 0) {
+                    context.fillText(line.trim(), x, currentY);
+                    line = words
