@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrandFlow IA — Estúdio de Marketing Visual & Histórico</title>
-    <meta name="description" content="Personalize logo, cores e formatos (Feed 4:5, Story, WhatsApp, Foto de Perfil), gere prompts de IA e salve seu histórico.">
+    <title>BrandFlow IA — Estúdio de Marketing Visual com Chat e Histórico</title>
+    <meta name="description" content="Personalize logo, cores e formatos (Feed 4:5, Story, WhatsApp, Foto de Perfil), edite via chat ao vivo e salve seu histórico.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .ad-box {
@@ -30,7 +30,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs">
                 <span id="badge-dimensao" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 px</span>
-                <span class="text-slate-400 hidden md:inline">Histórico individual no navegador • Backup em JSON</span>
+                <span class="text-slate-400 hidden md:inline">Edição via Chat ao Vivo • Histórico Local & JSON</span>
             </div>
         </div>
     </header>
@@ -45,14 +45,13 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <!-- COLUNA 1: TAMANHOS, LOGO, CORES E DADOS (4 colunas) -->
+            <!-- COLUNA 1: FORMATO, LOGO, CORES E DADOS (4 colunas) -->
             <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                 <div>
                     <h1 class="text-xl font-bold text-white">1. Formato & Identidade</h1>
-                    <p class="text-xs text-slate-400 mt-1">Escolha o tamanho exato e personalize com a cara da marca.</p>
+                    <p class="text-xs text-slate-400 mt-1">Configure a base e ajuste tudo depois pelo chat ao lado.</p>
                 </div>
 
-                <!-- Seletor de Tamanho / Destino -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">Tamanho / Destino da Arte</label>
                     <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
@@ -64,11 +63,11 @@
                     </select>
                 </div>
 
-                <!-- Logo + Posição + Tamanho -->
+                <!-- Logo -->
                 <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-3">
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Logo da Marca</label>
-                        <button type="button" onclick="removerLogo()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">Remover logo</button>
+                        <button type="button" onclick="removerLogo()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">Remover</button>
                     </div>
                     <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-900 border border-slate-700 rounded-lg p-1 cursor-pointer">
 
@@ -92,7 +91,7 @@
                     </div>
                 </div>
 
-                <!-- Cores + Estilo de Fundo -->
+                <!-- Cores e Estilo -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cor Principal</label>
@@ -110,23 +109,33 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Estilo de Fundo</label>
-                    <select id="estilo-fundo" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
-                        <option value="gradiente">Degradê Moderno</option>
-                        <option value="solido">Cor Sólida Limpa</option>
-                        <option value="card">Moldura / Cartão Destacado</option>
-                    </select>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Estilo de Fundo</label>
+                        <select id="estilo-fundo" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                            <option value="gradiente">Degradê Moderno</option>
+                            <option value="solido">Cor Sólida</option>
+                            <option value="card">Moldura Cartão</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tamanho do Texto</label>
+                        <select id="tamanho-fonte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                            <option value="0.85">Compacto</option>
+                            <option value="1" selected>Padrão</option>
+                            <option value="1.18">Grande</option>
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Dados da Marca e Postagem -->
+                <!-- Textos -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nome da Marca / Perfil</label>
                     <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Frase / Mensagem Principal</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Título / Mensagem Principal</label>
                     <input type="text" id="marca-headline" value="Soluções que geram valor real todos os dias" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
                 </div>
 
@@ -138,10 +147,10 @@
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tom de Voz</label>
                         <select id="marca-tom" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white">
-                            <option value="Profissional e direto">Profissional e direto</option>
-                            <option value="Próximo e humano">Próximo e humano</option>
-                            <option value="Autoridade e educativo">Autoridade e educativo</option>
-                            <option value="Comercial e objetivo">Comercial e objetivo</option>
+                            <option value="Profissional e direto">Profissional</option>
+                            <option value="Próximo e humano">Humano</option>
+                            <option value="Autoridade e educativo">Educativo</option>
+                            <option value="Comercial e objetivo">Comercial</option>
                         </select>
                     </div>
                 </div>
@@ -158,9 +167,10 @@
                 </div>
             </section>
 
-            <!-- COLUNA 2: PRÉVIA COM GUIA DE ENQUADRAMENTO + PROMPT IA (4 colunas) -->
+            <!-- COLUNA 2: PRÉVIA + CHAT DE EDIÇÃO COM IA (4 colunas) -->
             <section class="lg:col-span-4 space-y-6">
 
+                <!-- Prévia -->
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
                         <div>
@@ -173,531 +183,86 @@
                     </div>
 
                     <div class="flex flex-col items-center bg-slate-950 border border-slate-800 rounded-xl p-3">
-                        <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 360px;"></canvas>
-                        <div class="mt-2.5 flex items-center gap-3 text-[11px] text-slate-400">
+                        <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 330px;"></canvas>
+                        <div class="mt-2 flex items-center gap-3 text-[11px] text-slate-400">
                             <label class="flex items-center gap-1.5 cursor-pointer">
                                 <input type="checkbox" id="mostrar-guias" checked class="accent-emerald-400">
-                                Mostrar guia de corte/avatar na prévia
+                                Mostrar guia de corte/avatar
                             </label>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
+                <!-- CHAT INTERATIVO PARA MODIFICAR A ARTE -->
+                <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
                         <div>
-                            <h2 class="text-sm font-bold text-white">3. Prompt Personalizado p/ IA</h2>
-                            <p id="status-acao" class="text-[11px] text-slate-400">Pronto para copiar ou salvar.</p>
+                            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                                3. Chat de Ajustes na Arte (IA)
+                            </h2>
+                            <p class="text-[11px] text-slate-400">Peça alterações e a arte atualiza na hora.</p>
                         </div>
-                        <div class="flex gap-1.5">
-                            <button onclick="copiarPrompt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                                Copiar
-                            </button>
-                            <button onclick="registrarNoHistorico('Prompt salvo')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                                + Histórico
-                            </button>
+                        <button type="button" onclick="toggleConfigApi()" class="text-[11px] text-slate-400 hover:text-emerald-300 underline cursor-pointer">
+                            API Gemini (Opcional)
+                        </button>
+                    </div>
+
+                    <!-- Campo opcional para chave Gemini -->
+                    <div id="box-api-gemini" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                        <label class="block text-[10px] uppercase text-slate-400">Chave API Google AI Studio (opcional para textos criativos)</label>
+                        <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    </div>
+
+                    <!-- Mensagens do Chat -->
+                    <div id="chat-mensagens" class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-44 overflow-y-auto space-y-2 text-xs">
+                        <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-slate-300">
+                            <strong>Assistente:</strong> Arte gerada! Se quiser mudar algo, escreva abaixo. Exemplos:
+                            <br><span class="text-emerald-300">• "muda o título para: 5 passos para vender mais"</span>
+                            <br><span class="text-emerald-300">• "transforma em story"</span> ou <span class="text-emerald-300">"foto de perfil"</span>
+                            <br><span class="text-emerald-300">• "logo no centro"</span>, <span class="text-emerald-300">"cor destaque dourado"</span>, <span class="text-emerald-300">"aumenta o texto"</span>
                         </div>
                     </div>
-                    <pre id="saida-prompt" class="whitespace-pre-wrap text-[11px] text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-3 max-h-56 overflow-y-auto leading-relaxed font-mono"></pre>
+
+                    <!-- Sugestões rápidas -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="enviarSugestao('Transformar em Story')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Virar Story</button>
+                        <button type="button" onclick="enviarSugestao('Feed 4:5 sem corte')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Feed 4:5</button>
+                        <button type="button" onclick="enviarSugestao('Centralizar logo')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Logo no centro</button>
+                        <button type="button" onclick="enviarSugestao('Melhorar título para chamar mais atenção')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Melhorar título</button>
+                    </div>
+
+                    <!-- Input do Chat -->
+                    <form onsubmit="processarComandoChat(event)" class="flex gap-2">
+                        <input type="text" id="chat-input" placeholder="Ex: muda o título para... ou troca para story" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
+                            Aplicar
+                        </button>
+                    </form>
                 </div>
 
             </section>
 
-            <!-- COLUNA 3: HISTÓRICO DO USUÁRIO (4 colunas) -->
-            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+            <!-- COLUNA 3: HISTÓRICO DO USUÁRIO + PROMPT (4 colunas) -->
+            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
                         <div>
-                            <h2 class="text-lg font-bold text-white">4. Histórico de Criações</h2>
-                            <p class="text-xs text-slate-400">Salvo no navegador do usuário + backup JSON.</p>
+                            <h2 class="text-lg font-bold text-white">4. Histórico do Usuário</h2>
+                            <p class="text-xs text-slate-400">Todas as versões criadas ficam salvas aqui.</p>
                         </div>
                         <span id="contador-historico" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-semibold">0 itens</span>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mb-4">
+                        <button onclick="registrarNoHistorico('Versão salva')" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-500/40 cursor-pointer">
+                            + Salvar Atual
+                        </button>
                         <button onclick="exportarHistoricoJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
                             Exportar .JSON
                         </button>
                         <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                            Importar .JSON
+                            Importar
                             <input type="file" id="input-importar-json" accept="application/json" class="hidden">
                         </label>
-                        <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-800/60 cursor-pointer">
-                            Limpar
-                        </button>
-                    </div>
-
-                    <div id="lista-historico" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
-                </div>
-
-                <div class="ad-box w-full h-20 rounded-xl mt-6">
-                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (LATERAL / INFERIOR) -->
-                    Espaço de Anúncio Automático
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <script>
-        const STORAGE_KEY = 'brandflow_ia_historico_v2';
-        let logoImg = null;
-        let logoDataUrl = '';
-
-        const FORMATOS = {
-            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 px', desc: 'Feed 4:5 — sem cortar na grade do Instagram' },
-            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'Story / Reels 9:16 — área central segura' },
-            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'WhatsApp / Feed Quadrado 1:1' },
-            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 px', desc: 'WhatsApp Status 9:16' },
-            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 px', desc: 'Foto de Perfil — guia circular de recorte' }
-        };
-
-        const ESCALA_LOGO = { pequeno: 0.75, medio: 1, grande: 1.3 };
-
-        const ids = [
-            'formato-arte', 'logo-posicao', 'logo-tamanho', 'cor-primaria',
-            'cor-destaque', 'estilo-fundo', 'marca-nome', 'marca-headline',
-            'marca-tema', 'marca-tom', 'marca-arroba', 'marca-contato', 'mostrar-guias'
-        ];
-
-        ids.forEach(id => {
-            const el = document.getElementById(id);
-            el.addEventListener('input', atualizarTudo);
-            el.addEventListener('change', atualizarTudo);
-        });
-
-        document.getElementById('input-logo').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                logoDataUrl = ev.target.result;
-                const img = new Image();
-                img.onload = () => {
-                    logoImg = img;
-                    atualizarTudo();
-                };
-                img.src = logoDataUrl;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        function removerLogo() {
-            logoImg = null;
-            logoDataUrl = '';
-            document.getElementById('input-logo').value = '';
-            atualizarTudo();
-        }
-
-        document.getElementById('input-importar-json').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                try {
-                    const dados = JSON.parse(ev.target.result);
-                    if (Array.isArray(dados)) {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
-                        renderHistorico();
-                        document.getElementById('status-acao').innerText = 'Backup JSON importado!';
-                    }
-                } catch {
-                    alert('Arquivo JSON inválido.');
-                }
-            };
-            reader.readAsText(file);
-        });
-
-        function wrapText(context, text, x, y, maxWidth, lineHeight, align = 'left') {
-            const words = (text || '').split(' ');
-            let line = '';
-            let currentY = y;
-            context.textAlign = align;
-
-            for (let n = 0; n < words.length; n++) {
-                const testLine = line + words[n] + ' ';
-                if (context.measureText(testLine).width > maxWidth && n > 0) {
-                    context.fillText(line.trim(), x, currentY);
-                    line = words[n] + ' ';
-                    currentY += lineHeight;
-                } else {
-                    line = testLine;
-                }
-            }
-            context.fillText(line.trim(), x, currentY);
-            context.textAlign = 'left';
-            return currentY;
-        }
-
-        function desenharArte(incluirGuias = true) {
-            const fmtKey = document.getElementById('formato-arte').value;
-            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
-            document.getElementById('badge-dimensao').innerText = fmtObj.badge;
-            document.getElementById('descricao-formato').innerText = fmtObj.desc;
-
-            const canvas = document.getElementById('canvas-arte');
-            const ctx = canvas.getContext('2d');
-            canvas.width = fmtObj.w;
-            canvas.height = fmtObj.h;
-
-            const W = canvas.width;
-            const H = canvas.height;
-            const primaria = document.getElementById('cor-primaria').value;
-            const destaque = document.getElementById('cor-destaque').value;
-            const estilo = document.getElementById('estilo-fundo').value;
-            const posLogo = document.getElementById('logo-posicao').value;
-            const escala = ESCALA_LOGO[document.getElementById('logo-tamanho').value] || 1;
-            const nome = (document.getElementById('marca-nome').value || 'Sua Marca').trim();
-            const headline = (document.getElementById('marca-headline').value || 'Sua mensagem principal').trim();
-            const tema = (document.getElementById('marca-tema').value || '').trim();
-            const arroba = (document.getElementById('marca-arroba').value || '@suamarca').trim();
-            const contato = (document.getElementById('marca-contato').value || '').trim();
-
-            document.getElementById('hex-primaria').innerText = primaria.toUpperCase();
-            document.getElementById('hex-destaque').innerText = destaque.toUpperCase();
-
-            // Fundo
-            if (estilo === 'gradiente') {
-                const grad = ctx.createLinearGradient(0, 0, W, H);
-                grad.addColorStop(0, primaria);
-                grad.addColorStop(1, '#020617');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, W, H);
-            } else {
-                ctx.fillStyle = primaria;
-                ctx.fillRect(0, 0, W, H);
-            }
-
-            // Faixa de destaque no topo
-            ctx.fillStyle = destaque;
-            ctx.fillRect(0, 0, W, 18);
-
-            const isVertical = H > W;
-            const isAvatar = fmtKey === 'perfil_avatar';
-            const pad = Math.round(W * (isVertical ? 0.10 : 0.08));
-
-            if (estilo === 'card' && !isAvatar) {
-                ctx.strokeStyle = destaque;
-                ctx.lineWidth = 5;
-                ctx.strokeRect(pad * 0.65, pad * 0.65, W - (pad * 1.3), H - (pad * 1.3));
-            }
-
-            if (isAvatar) {
-                ctx.textAlign = 'center';
-                let yAvatar = H * 0.23;
-                if (logoImg) {
-                    const maxDim = 250 * escala;
-                    const ratio = Math.min(maxDim / logoImg.width, maxDim / logoImg.height);
-                    const lw = logoImg.width * ratio;
-                    const lh = logoImg.height * ratio;
-                    ctx.drawImage(logoImg, (W - lw) / 2, yAvatar, lw, lh);
-                    yAvatar += lh + 45;
-                } else {
-                    const r = 95 * escala;
-                    ctx.fillStyle = destaque;
-                    ctx.beginPath();
-                    ctx.arc(W / 2, yAvatar + r, r, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = primaria;
-                    ctx.font = `bold ${Math.round(60 * escala)}px sans-serif`;
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(nome.substring(0, 2).toUpperCase(), W / 2, yAvatar + r);
-                    yAvatar += (r * 2) + 40;
-                }
-
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = '#ffffff';
-                ctx.font = 'bold 52px sans-serif';
-                ctx.fillText(nome, W / 2, yAvatar);
-
-                ctx.fillStyle = destaque;
-                ctx.font = '600 28px sans-serif';
-                ctx.fillText(arroba, W / 2, yAvatar + 68);
-                ctx.textAlign = 'left';
-            } else {
-                let cursorY = pad + (isVertical ? 110 : 25);
-
-                const desenharBlocoLogo = (xPos, yPos, alignCenter = false) => {
-                    if (logoImg) {
-                        const maxW = 260 * escala;
-                        const maxH = 120 * escala;
-                        const ratio = Math.min(maxW / logoImg.width, maxH / logoImg.height);
-                        const lw = logoImg.width * ratio;
-                        const lh = logoImg.height * ratio;
-                        const finalX = alignCenter ? (W - lw) / 2 : xPos;
-                        ctx.drawImage(logoImg, finalX, yPos, lw, lh);
-                        return lh + 35;
-                    } else {
-                        const s = 86 * escala;
-                        const finalX = alignCenter ? (W - s) / 2 : xPos;
-                        ctx.fillStyle = destaque;
-                        ctx.beginPath();
-                        ctx.roundRect(finalX, yPos, s, s, 18);
-                        ctx.fill();
-
-                        ctx.fillStyle = primaria;
-                        ctx.font = `bold ${Math.round(38 * escala)}px sans-serif`;
-                        ctx.textBaseline = 'middle';
-                        ctx.textAlign = alignCenter ? 'center' : 'left';
-                        ctx.fillText(nome.substring(0, 2).toUpperCase(), alignCenter ? W / 2 : finalX + 16, yPos + (s / 2));
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = 'top';
-                        return s + 30;
-                    }
-                };
-
-                if (posLogo === 'topo_esq') {
-                    cursorY += desenharBlocoLogo(pad, cursorY, false);
-                } else if (posLogo === 'centro') {
-                    cursorY += desenharBlocoLogo(pad, cursorY, true);
-                }
-
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = destaque;
-                ctx.font = 'bold 28px sans-serif';
-                const topoTexto = (tema ? `${nome} • ${tema}` : nome).toUpperCase();
-                ctx.fillText(topoTexto, pad, cursorY);
-                cursorY += 52;
-
-                ctx.fillStyle = destaque;
-                ctx.fillRect(pad, cursorY, 105, 6);
-                cursorY += 38;
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `bold ${isVertical ? 56 : 52}px sans-serif`;
-                wrapText(ctx, headline, pad, cursorY, W - (pad * 2), isVertical ? 74 : 68, 'left');
-
-                if (posLogo === 'rodape') {
-                    const rodapeLogoY = H - pad - (isVertical ? 230 : 170);
-                    desenharBlocoLogo(pad, rodapeLogoY, false);
-                }
-
-                const footerY = H - pad - (isVertical ? 100 : 35);
-                ctx.fillStyle = 'rgba(255,255,255,0.16)';
-                ctx.fillRect(pad, footerY - 22, W - (pad * 2), 2);
-
-                ctx.fillStyle = '#e2e8f0';
-                ctx.font = '600 26px sans-serif';
-                ctx.fillText(arroba, pad, footerY);
-
-                const direitaTexto = contato || fmtObj.badge;
-                ctx.fillStyle = destaque;
-                ctx.font = 'bold 24px sans-serif';
-                ctx.fillText(direitaTexto, W - pad - ctx.measureText(direitaTexto).width, footerY);
-            }
-
-            // Guias visuais apenas na prévia da tela
-            if (incluirGuias && document.getElementById('mostrar-guias').checked) {
-                ctx.save();
-                ctx.setLineDash([12, 10]);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-                ctx.lineWidth = 3;
-
-                if (isAvatar) {
-                    ctx.beginPath();
-                    ctx.arc(W / 2, H / 2, (W / 2) - 24, 0, Math.PI * 2);
-                    ctx.stroke();
-                } else if (isVertical) {
-                    // Área segura central em Story/Reels
-                    const safeTop = H * 0.14;
-                    const safeH = H * 0.72;
-                    ctx.strokeRect(24, safeTop, W - 48, safeH);
-                }
-                ctx.restore();
-            }
-        }
-
-        function gerarPrompt() {
-            const fmtKey = document.getElementById('formato-arte').value;
-            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
-            const nome = (document.getElementById('marca-nome').value || 'Sua Marca').trim();
-            const headline = (document.getElementById('marca-headline').value || 'Mensagem principal').trim();
-            const tema = (document.getElementById('marca-tema').value || 'Conteúdo da marca').trim();
-            const arroba = (document.getElementById('marca-arroba').value || '@suamarca').trim();
-            const contato = (document.getElementById('marca-contato').value || '').trim();
-            const tom = document.getElementById('marca-tom').value;
-            const pHex = document.getElementById('cor-primaria').value.toUpperCase();
-            const dHex = document.getElementById('cor-destaque').value.toUpperCase();
-
-            const prompt = `=== PROMPT DE MARKETING CALIBRADO ===
-Marca: ${nome} (${arroba}${contato ? ' | ' + contato : ''})
-Formato: ${fmtObj.desc} [${fmtObj.badge}]
-Tema: ${tema}
-Mensagem central: "${headline}"
-Tom de voz: ${tom}
-Cores da marca: Principal ${pHex} | Destaque ${dHex}
-
-Entregue:
-1. Legenda pronta para publicar no tom "${tom}" com chamada para ação clara.
-2. Ideias de variação ou sequência para o formato ${fmtObj.badge}.
-3. 5 hashtags relevantes.`;
-
-            document.getElementById('saida-prompt').innerText = prompt;
-            return prompt;
-        }
-
-        function atualizarTudo() {
-            desenharArte(true);
-            gerarPrompt();
-        }
-
-        function getHistorico() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-            } catch {
-                return [];
-            }
-        }
-
-        function setHistorico(lista) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-            renderHistorico();
-        }
-
-        function registrarNoHistorico(origem = 'Salvo') {
-            desenharArte(false);
-            const canvas = document.getElementById('canvas-arte');
-            const fmtKey = document.getElementById('formato-arte').value;
-            const fmtObj = FORMATOS[fmtKey] || FORMATOS.feed_4_5;
-
-            const item = {
-                id: Date.now(),
-                data: new Date().toLocaleString('pt-BR'),
-                origem,
-                formatoKey: fmtKey,
-                formatoBadge: fmtObj.badge,
-                logoPosicao: document.getElementById('logo-posicao').value,
-                logoTamanho: document.getElementById('logo-tamanho').value,
-                corPrimaria: document.getElementById('cor-primaria').value,
-                corDestaque: document.getElementById('cor-destaque').value,
-                estiloFundo: document.getElementById('estilo-fundo').value,
-                nome: (document.getElementById('marca-nome').value || 'Sua Marca').trim(),
-                headline: (document.getElementById('marca-headline').value || '').trim(),
-                tema: (document.getElementById('marca-tema').value || '').trim(),
-                arroba: (document.getElementById('marca-arroba').value || '@suamarca').trim(),
-                contato: (document.getElementById('marca-contato').value || '').trim(),
-                tom: document.getElementById('marca-tom').value,
-                logoDataUrl,
-                prompt: gerarPrompt(),
-                previewPng: canvas.toDataURL('image/png')
-            };
-
-            desenharArte(true);
-
-            const lista = getHistorico();
-            lista.unshift(item);
-            if (lista.length > 30) lista.length = 30;
-            setHistorico(lista);
-            document.getElementById('status-acao').innerText = `${origem} às ${new Date().toLocaleTimeString('pt-BR')}.`;
-        }
-
-        function baixarPNGesalvar() {
-            desenharArte(false);
-            const canvas = document.getElementById('canvas-arte');
-            const fmtKey = document.getElementById('formato-arte').value;
-            const slug = (document.getElementById('marca-nome').value || 'arte').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-
-            const link = document.createElement('a');
-            link.download = `${slug}-${fmtKey}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-
-            registrarNoHistorico('PNG baixado + salvo');
-        }
-
-        function carregarItemHistorico(id) {
-            const item = getHistorico().find(x => x.id === id);
-            if (!item) return;
-
-            document.getElementById('formato-arte').value = item.formatoKey || 'feed_4_5';
-            document.getElementById('logo-posicao').value = item.logoPosicao || 'topo_esq';
-            document.getElementById('logo-tamanho').value = item.logoTamanho || 'medio';
-            document.getElementById('cor-primaria').value = item.corPrimaria || '#0f172a';
-            document.getElementById('cor-destaque').value = item.corDestaque || '#10b981';
-            document.getElementById('estilo-fundo').value = item.estiloFundo || 'gradiente';
-            document.getElementById('marca-nome').value = item.nome || '';
-            document.getElementById('marca-headline').value = item.headline || '';
-            document.getElementById('marca-tema').value = item.tema || '';
-            document.getElementById('marca-arroba').value = item.arroba || '';
-            document.getElementById('marca-contato').value = item.contato || '';
-            document.getElementById('marca-tom').value = item.tom || 'Profissional e direto';
-
-            if (item.logoDataUrl) {
-                logoDataUrl = item.logoDataUrl;
-                const img = new Image();
-                img.onload = () => {
-                    logoImg = img;
-                    atualizarTudo();
-                };
-                img.src = logoDataUrl;
-            } else {
-                removerLogo();
-            }
-            document.getElementById('status-acao').innerText = `Item de ${item.data} carregado.`;
-        }
-
-        function excluirItemHistorico(id) {
-            setHistorico(getHistorico().filter(x => x.id !== id));
-        }
-
-        function limparHistorico() {
-            if (!confirm('Apagar todo o histórico salvo neste navegador?')) return;
-            setHistorico([]);
-        }
-
-        function exportarHistoricoJSON() {
-            const blob = new Blob([JSON.stringify(getHistorico(), null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'historico-brandflow.json';
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function renderHistorico() {
-            const lista = getHistorico();
-            const container = document.getElementById('lista-historico');
-            document.getElementById('contador-historico').innerText = `${lista.length} ${lista.length === 1 ? 'item' : 'itens'}`;
-
-            if (!lista.length) {
-                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Gere uma arte e clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>';
-                return;
-            }
-
-            container.innerHTML = lista.map(item => `
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
-                    <img src="${item.previewPng}" alt="Prévia" class="w-14 h-16 object-cover rounded-lg border border-slate-800 shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-white truncate">${item.nome}</span>
-                            <span class="text-[10px] text-emerald-400 font-semibold shrink-0">${item.formatoBadge}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${item.headline || item.tema || 'Criação salva'}</p>
-                        <p class="text-[10px] text-slate-500 mt-1">${item.data} • ${item.origem}</p>
-                        <div class="flex gap-2 mt-2">
-                            <button onclick="carregarItemHistorico(${item.id})" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700 cursor-pointer">
-                                Reabrir
-                            </button>
-                            <button onclick="excluirItemHistorico(${item.id})" class="text-[11px] text-rose-400 hover:text-rose-300 px-2 py-1 cursor-pointer">
-                                Excluir
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function copiarPrompt() {
-            const texto = document.getElementById('saida-prompt').innerText;
-            navigator.clipboard.writeText(texto).then(() => {
-                document.getElementById('status-acao').innerText = 'Prompt copiado para a área de transferência.';
-            });
-        }
-
-        atualizarTudo();
-        renderHistorico();
-    </script>
-</body>
-</html>
+                        <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-9
