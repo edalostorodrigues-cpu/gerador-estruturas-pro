@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrandFlow IA — Estúdio de Marketing Visual com Chat e Histórico</title>
-    <meta name="description" content="Personalize logo, cores e formatos (Feed 4:5, Story, WhatsApp, Foto de Perfil), edite via chat ao vivo e salve seu histórico.">
+    <title>BrandFlow IA — Estúdio Visual com Paleta de Cores, Modo Auto e Chat</title>
+    <meta name="description" content="Escolha cores visuais, deixe a IA montar o layout automaticamente ou ajuste manualmente, converse no chat e salve seu histórico.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .ad-box {
@@ -18,6 +18,16 @@
             align-items: center;
             justify-content: center;
         }
+        .swatch-btn {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .swatch-btn:hover {
+            transform: scale(1.08);
+        }
+        .swatch-active {
+            outline: 3px solid #ffffff;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
@@ -30,7 +40,7 @@
             </div>
             <div class="flex items-center gap-2 text-xs">
                 <span id="badge-dimensao" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 px</span>
-                <span class="text-slate-400 hidden md:inline">Edição via Chat ao Vivo • Histórico Local & JSON</span>
+                <span id="badge-modo-layout" class="bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-full font-semibold">Layout: Automático (IA)</span>
             </div>
         </div>
     </header>
@@ -45,13 +55,14 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <!-- COLUNA 1: FORMATO, LOGO, CORES E DADOS (4 colunas) -->
+            <!-- COLUNA 1: FORMATO, CORES VISUAIS, MODO AUTO/MANUAL E DADOS (4 colunas) -->
             <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                 <div>
-                    <h1 class="text-xl font-bold text-white">1. Formato & Identidade</h1>
-                    <p class="text-xs text-slate-400 mt-1">Configure a base e ajuste tudo depois pelo chat ao lado.</p>
+                    <h1 class="text-xl font-bold text-white">1. Marca, Cores & Formato</h1>
+                    <p class="text-xs text-slate-400 mt-1">Clique nas cores visuais e escolha se a IA organiza o layout ou se você controla tudo.</p>
                 </div>
 
+                <!-- Tamanho / Destino -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">Tamanho / Destino da Arte</label>
                     <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
@@ -63,72 +74,102 @@
                     </select>
                 </div>
 
-                <!-- Logo -->
-                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-3">
+                <!-- PALETA VISUAL DE CORES (APARECE A COR MESMO!) -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-200">Cor de Fundo</label>
+                            <div class="flex items-center gap-2">
+                                <span id="amostra-fundo" class="w-5 h-5 rounded-md border border-white/40 inline-block" style="background:#0f172a"></span>
+                                <span id="hex-primaria" class="text-xs font-mono text-slate-300">#0F172A</span>
+                                <input type="color" id="cor-primaria" value="#0f172a" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                            </div>
+                        </div>
+                        <div id="paleta-fundo" class="grid grid-cols-8 gap-1.5"></div>
+                    </div>
+
+                    <div class="pt-1 border-t border-slate-800/80">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold uppercase tracking-wider text-slate-200">Cor de Destaque</label>
+                            <div class="flex items-center gap-2">
+                                <span id="amostra-destaque" class="w-5 h-5 rounded-md border border-white/40 inline-block" style="background:#10b981"></span>
+                                <span id="hex-destaque" class="text-xs font-mono text-slate-300">#10B981</span>
+                                <input type="color" id="cor-destaque" value="#10b981" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+                            </div>
+                        </div>
+                        <div id="paleta-destaque" class="grid grid-cols-8 gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- MODO DE POSICIONAMENTO: IA AUTOMÁTICA vs MANUAL -->
+                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3">
                     <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-200">Posições e Estilo</span>
+                        <div class="flex bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-[11px]">
+                            <button type="button" id="btn-modo-auto" onclick="setModoLayout('auto')" class="px-2.5 py-1 rounded-md font-bold bg-emerald-400 text-slate-950 cursor-pointer">
+                                IA Automático
+                            </button>
+                            <button type="button" id="btn-modo-manual" onclick="setModoLayout('manual')" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 cursor-pointer">
+                                Manual
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="texto-modo-explicacao" class="text-[11px] text-emerald-300/90">
+                        Modo IA Ativo: a IA escolhe automaticamente a melhor posição do logo, estilo e proporção para o formato selecionado.
+                    </p>
+
+                    <div id="controles-manuais" class="hidden space-y-2.5 pt-1 border-t border-slate-800">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Posição do Logo</label>
+                                <select id="logo-posicao" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="topo_esq">Topo Esquerdo</option>
+                                    <option value="centro">Centralizado</option>
+                                    <option value="rodape">Rodapé</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Tamanho do Logo</label>
+                                <select id="logo-tamanho" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="pequeno">Compacto</option>
+                                    <option value="medio" selected>Médio</option>
+                                    <option value="grande">Destaque</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Estilo de Fundo</label>
+                                <select id="estilo-fundo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="gradiente">Degradê</option>
+                                    <option value="solido">Sólido</option>
+                                    <option value="card">Moldura</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Tamanho da Fonte</label>
+                                <select id="tamanho-fonte" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                                    <option value="0.85">Compacto</option>
+                                    <option value="1" selected>Padrão</option>
+                                    <option value="1.18">Grande</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload de Logo -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
                         <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">Logo da Marca</label>
                         <button type="button" onclick="removerLogo()" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer">Remover</button>
                     </div>
-                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-900 border border-slate-700 rounded-lg p-1 cursor-pointer">
-
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] text-slate-400 mb-1">Posição do Logo</label>
-                            <select id="logo-posicao" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                                <option value="topo_esq">Topo Esquerdo</option>
-                                <option value="centro">Centralizado</option>
-                                <option value="rodape">Rodapé</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-slate-400 mb-1">Tamanho do Logo</label>
-                            <select id="logo-tamanho" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                                <option value="pequeno">Compacto</option>
-                                <option value="medio" selected>Médio</option>
-                                <option value="grande">Destaque</option>
-                            </select>
-                        </div>
-                    </div>
+                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-800 border border-slate-700 rounded-xl p-1 cursor-pointer">
                 </div>
 
-                <!-- Cores e Estilo -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cor Principal</label>
-                        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
-                            <input type="color" id="cor-primaria" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-                            <span id="hex-primaria" class="text-xs font-mono text-slate-300">#0F172A</span>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Cor Destaque</label>
-                        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
-                            <input type="color" id="cor-destaque" value="#10b981" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
-                            <span id="hex-destaque" class="text-xs font-mono text-slate-300">#10B981</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Estilo de Fundo</label>
-                        <select id="estilo-fundo" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
-                            <option value="gradiente">Degradê Moderno</option>
-                            <option value="solido">Cor Sólida</option>
-                            <option value="card">Moldura Cartão</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tamanho do Texto</label>
-                        <select id="tamanho-fonte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
-                            <option value="0.85">Compacto</option>
-                            <option value="1" selected>Padrão</option>
-                            <option value="1.18">Grande</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Textos -->
+                <!-- Dados da Marca -->
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Nome da Marca / Perfil</label>
                     <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white">
@@ -141,7 +182,7 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tema da Arte</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tema / Assunto</label>
                         <input type="text" id="marca-tema" value="Dica do Dia" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
                     </div>
                     <div>
@@ -167,102 +208,5 @@
                 </div>
             </section>
 
-            <!-- COLUNA 2: PRÉVIA + CHAT DE EDIÇÃO COM IA (4 colunas) -->
-            <section class="lg:col-span-4 space-y-6">
-
-                <!-- Prévia -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
-                        <div>
-                            <h2 class="text-base font-bold text-white">2. Prévia da Arte</h2>
-                            <p id="descricao-formato" class="text-[11px] text-emerald-300">Feed 4:5 sem cortar na grade</p>
-                        </div>
-                        <button onclick="baixarPNGesalvar()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
-                            Baixar PNG + Salvar
-                        </button>
-                    </div>
-
-                    <div class="flex flex-col items-center bg-slate-950 border border-slate-800 rounded-xl p-3">
-                        <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 330px;"></canvas>
-                        <div class="mt-2 flex items-center gap-3 text-[11px] text-slate-400">
-                            <label class="flex items-center gap-1.5 cursor-pointer">
-                                <input type="checkbox" id="mostrar-guias" checked class="accent-emerald-400">
-                                Mostrar guia de corte/avatar
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CHAT INTERATIVO PARA MODIFICAR A ARTE -->
-                <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-                                3. Chat de Ajustes na Arte (IA)
-                            </h2>
-                            <p class="text-[11px] text-slate-400">Peça alterações e a arte atualiza na hora.</p>
-                        </div>
-                        <button type="button" onclick="toggleConfigApi()" class="text-[11px] text-slate-400 hover:text-emerald-300 underline cursor-pointer">
-                            API Gemini (Opcional)
-                        </button>
-                    </div>
-
-                    <!-- Campo opcional para chave Gemini -->
-                    <div id="box-api-gemini" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
-                        <label class="block text-[10px] uppercase text-slate-400">Chave API Google AI Studio (opcional para textos criativos)</label>
-                        <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                    </div>
-
-                    <!-- Mensagens do Chat -->
-                    <div id="chat-mensagens" class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-44 overflow-y-auto space-y-2 text-xs">
-                        <div class="bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-slate-300">
-                            <strong>Assistente:</strong> Arte gerada! Se quiser mudar algo, escreva abaixo. Exemplos:
-                            <br><span class="text-emerald-300">• "muda o título para: 5 passos para vender mais"</span>
-                            <br><span class="text-emerald-300">• "transforma em story"</span> ou <span class="text-emerald-300">"foto de perfil"</span>
-                            <br><span class="text-emerald-300">• "logo no centro"</span>, <span class="text-emerald-300">"cor destaque dourado"</span>, <span class="text-emerald-300">"aumenta o texto"</span>
-                        </div>
-                    </div>
-
-                    <!-- Sugestões rápidas -->
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="enviarSugestao('Transformar em Story')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Virar Story</button>
-                        <button type="button" onclick="enviarSugestao('Feed 4:5 sem corte')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Feed 4:5</button>
-                        <button type="button" onclick="enviarSugestao('Centralizar logo')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Logo no centro</button>
-                        <button type="button" onclick="enviarSugestao('Melhorar título para chamar mais atenção')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2 py-1 rounded-md border border-slate-700 cursor-pointer">Melhorar título</button>
-                    </div>
-
-                    <!-- Input do Chat -->
-                    <form onsubmit="processarComandoChat(event)" class="flex gap-2">
-                        <input type="text" id="chat-input" placeholder="Ex: muda o título para... ou troca para story" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
-                        <button type="submit" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
-                            Aplicar
-                        </button>
-                    </form>
-                </div>
-
-            </section>
-
-            <!-- COLUNA 3: HISTÓRICO DO USUÁRIO + PROMPT (4 colunas) -->
-            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-6">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
-                        <div>
-                            <h2 class="text-lg font-bold text-white">4. Histórico do Usuário</h2>
-                            <p class="text-xs text-slate-400">Todas as versões criadas ficam salvas aqui.</p>
-                        </div>
-                        <span id="contador-historico" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-semibold">0 itens</span>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <button onclick="registrarNoHistorico('Versão salva')" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-500/40 cursor-pointer">
-                            + Salvar Atual
-                        </button>
-                        <button onclick="exportarHistoricoJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                            Exportar .JSON
-                        </button>
-                        <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
-                            Importar
-                            <input type="file" id="input-importar-json" accept="application/json" class="hidden">
-                        </label>
-                        <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-9
+            <!-- COLUNA 2: PRÉVIA + CHAT INTERATIVO DE EDIÇÃO (4 colunas) -->
+            <section class="lg:col-
