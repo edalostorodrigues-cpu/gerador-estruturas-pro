@@ -3,17 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Estruturas e Prompts Prontos — Automação Rápida</title>
-    <meta name="description" content="Gere estruturas prontas, prompts detalhados e planos de execução em segundos para conteúdo, produtividade e processos.">
+    <title>BrandFlow IA — Estúdio de Marketing Visual com Histórico</title>
+    <meta name="description" content="Crie artes personalizadas com seu logo e cores para Feed 4:5, Story, WhatsApp e Foto de Perfil, gere prompts de IA e salve seu histórico.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @media print {
-            .no-print { display: none !important; }
-            body { background: white; }
-        }
         .ad-box {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
+            background: #0f172a;
+            border: 1px dashed #334155;
             color: #64748b;
             font-size: 0.75rem;
             text-transform: uppercase;
@@ -26,206 +22,553 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
-    <!-- Topo -->
-    <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 no-print">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+    <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-                <span class="bg-emerald-400 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm">AUTO</span>
-                <span class="font-bold text-lg tracking-tight">Studio<span class="text-emerald-400">Prompts</span></span>
+                <span class="bg-emerald-400 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm">BRAND</span>
+                <span class="font-bold text-lg tracking-tight">Flow<span class="text-emerald-400">IA</span></span>
             </div>
-            <span class="text-xs text-slate-400 hidden sm:inline">Geração instantânea • Sem cadastro • 100% no navegador</span>
+            <div class="flex items-center gap-2 text-xs">
+                <span id="info-formato-badge" class="bg-slate-800 border border-slate-700 text-emerald-300 px-3 py-1 rounded-full font-semibold">1080 × 1350 (4:5)</span>
+                <span class="text-slate-400 hidden md:inline">Histórico salvo localmente • Exportável em JSON</span>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-8">
+    <main class="max-w-7xl mx-auto px-4 py-8">
 
-        <!-- Bloco AdSense / Patrocinador Topo -->
-        <div class="ad-box w-full h-24 rounded-xl mb-8 no-print">
+        <!-- Espaço AdSense Topo -->
+        <div class="ad-box w-full h-24 rounded-xl mb-8">
             <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (TOPO) -->
             Espaço de Anúncio Automático (Topo)
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-            <!-- Coluna Esquerda: Configuração (5 colunas) -->
-            <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 no-print">
+            <!-- COLUNA 1: CONFIGURAÇÕES DA MARCA E FORMATO (4 colunas) -->
+            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                 <div>
-                    <h1 class="text-xl font-bold text-white">Gerador de Estruturas Prontas</h1>
-                    <p class="text-xs text-slate-400 mt-1">Preencha os campos e gere um prompt completo + roteiro de execução.</p>
+                    <h1 class="text-xl font-bold text-white">Configurar Marca & Arte</h1>
+                    <p class="text-xs text-slate-400 mt-1">Preencha os campos e escolha o formato exato da publicação.</p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tipo de Estrutura</label>
-                    <select id="tipo-estrutura" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
-                        <option value="carrossel">Carrossel Educativo / Autoridade (Instagram)</option>
-                        <option value="curto">Roteiro de Vídeo Curto (Reels / TikTok / Shorts)</option>
-                        <option value="processo">Diagnóstico e Otimização de Processo/Rotina</option>
-                        <option value="plano7">Plano de Execução Automática (7 Dias)</option>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Logo da Marca (PNG/JPG)</label>
+                    <input type="file" id="input-logo" accept="image/*" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-400 file:text-slate-950 hover:file:bg-emerald-300 bg-slate-800 border border-slate-700 rounded-xl p-1.5 cursor-pointer">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Cor Principal</label>
+                        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                            <input type="color" id="cor-primaria" value="#0f172a" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                            <span id="hex-primaria" class="text-xs font-mono text-slate-300">#0F172A</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Cor Destaque</label>
+                        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+                            <input type="color" id="cor-destaque" value="#10b981" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0">
+                            <span id="hex-destaque" class="text-xs font-mono text-slate-300">#10B981</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tamanho / Destino da Arte</label>
+                    <select id="formato-arte" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <option value="feed_4_5">Feed Instagram — Sem cortar na grade (1080 × 1350 • 4:5)</option>
+                        <option value="story_9_16">Story / Reels — Tela cheia vertical (1080 × 1920 • 9:16)</option>
+                        <option value="whats_quadrado">WhatsApp / Feed Quadrado (1080 × 1080 • 1:1)</option>
+                        <option value="whats_status">WhatsApp Status Vertical (1080 × 1920 • 9:16)</option>
+                        <option value="perfil_avatar">Foto de Perfil / Avatar (1080 × 1080 • 1:1)</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tema / Nicho / Operação</label>
-                    <input type="text" id="campo-tema" placeholder="Ex: Controle de estoque, finanças pessoais, direito..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Nome da Marca / Perfil</label>
+                    <input type="text" id="marca-nome" value="Sua Marca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Público-Alvo</label>
-                    <input type="text" id="campo-publico" placeholder="Ex: Pequenos empresários, iniciantes, gestores..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Título / Mensagem Principal</label>
+                    <input type="text" id="marca-headline" value="Resultados claros com estratégia e consistência" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Objetivo Principal</label>
-                    <input type="text" id="campo-objetivo" placeholder="Ex: Gerar salvamentos, reduzir gargalos, clareza..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tema da Postagem / Campanha</label>
+                    <input type="text" id="marca-tema" placeholder="Ex: Lançamento, dica rápida, bastidores, oferta..." value="Dica prática do dia" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
                 </div>
 
-                <button onclick="gerarEstrutura()" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold py-3 px-5 rounded-xl transition cursor-pointer shadow-lg shadow-emerald-400/10">
-                    Gerar Estrutura Agora
-                </button>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">@Arroba / Contato</label>
+                        <input type="text" id="marca-arroba" value="@suamarca" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tom de Voz</label>
+                        <select id="marca-tom" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                            <option value="Profissional e direto">Profissional e direto</option>
+                            <option value="Próximo e humano">Próximo e humano</option>
+                            <option value="Autoridade e educativo">Autoridade e educativo</option>
+                            <option value="Energético e comercial">Energético e comercial</option>
+                        </select>
+                    </div>
+                </div>
             </section>
 
-            <!-- Coluna Direita: Resultado (7 colunas) -->
-            <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
+            <!-- COLUNA 2: PRÉVIA + PROMPT IA (4 colunas) -->
+            <section class="lg:col-span-4 space-y-6">
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-4">
                         <div>
-                            <h2 class="text-lg font-bold text-white">Saída Gerada</h2>
-                            <p id="status-geracao" class="text-xs text-slate-400">Pronto para gerar.</p>
+                            <h2 class="text-base font-bold text-white">Prévia da Arte</h2>
+                            <p id="dica-enquadramento" class="text-[11px] text-slate-400">Formato 4:5 sem corte na grade</p>
                         </div>
-                        <div class="flex gap-2 no-print">
-                            <button onclick="copiarSaida()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
-                                Copiar Tudo
+                        <button onclick="salvarEbaixarPNG()" class="bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                            Baixar PNG + Salvar
+                        </button>
+                    </div>
+
+                    <div class="flex justify-center bg-slate-950 border border-slate-800 rounded-xl p-3 overflow-hidden">
+                        <canvas id="canvas-arte" class="max-w-full h-auto rounded-lg shadow-xl" style="max-height: 360px;"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
+                        <div>
+                            <h2 class="text-sm font-bold text-white">Prompt Calibrado p/ IA</h2>
+                            <p id="status-acao" class="text-[11px] text-slate-400">Pronto para copiar ou salvar.</p>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="copiarPrompt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+                                Copiar
                             </button>
-                            <button onclick="baixarTxt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
-                                Baixar .TXT
-                            </button>
-                            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
-                                Imprimir/PDF
+                            <button onclick="registrarNoHistorico('Prompt salvo manualmente')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+                                + Histórico
                             </button>
                         </div>
                     </div>
-
-                    <pre id="saida-texto" class="whitespace-pre-wrap text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4 min-h-[320px] leading-relaxed font-mono">Clique em "Gerar Estrutura Agora" para montar seu prompt completo e roteiro de execução.</pre>
+                    <pre id="saida-prompt" class="whitespace-pre-wrap text-[11px] text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-3 max-h-56 overflow-y-auto leading-relaxed font-mono"></pre>
                 </div>
 
-                <!-- Bloco AdSense / Recomendação Abaixo da Saída -->
-                <div class="ad-box w-full h-24 rounded-xl mt-6 no-print">
-                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (MEIO / RESULTADO) -->
-                    Espaço de Anúncio Automático (Resultado)
+            </section>
+
+            <!-- COLUNA 3: HISTÓRICO DO USUÁRIO (4 colunas) -->
+            <section class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Histórico de Criações</h2>
+                            <p class="text-xs text-slate-400">Fica salvo no navegador de quem usa o app.</p>
+                        </div>
+                        <span id="contador-historico" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full font-semibold">0 itens</span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button onclick="exportarHistoricoJSON()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+                            Exportar Backup (.JSON)
+                        </button>
+                        <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 cursor-pointer">
+                            Importar Backup
+                            <input type="file" id="input-importar-json" accept="application/json" class="hidden">
+                        </label>
+                        <button onclick="limparHistorico()" class="bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-800/60 cursor-pointer">
+                            Limpar
+                        </button>
+                    </div>
+
+                    <div id="lista-historico" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                        <p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Gere uma arte e clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>
+                    </div>
+                </div>
+
+                <div class="ad-box w-full h-20 rounded-xl mt-6">
+                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (LATERAL / INFERIOR) -->
+                    Espaço de Anúncio Automático
                 </div>
             </section>
 
         </div>
-
-        <!-- Seção SEO / Como Usar -->
-        <article class="mt-10 bg-slate-900 border border-slate-800 rounded-2xl p-6 text-sm text-slate-400 space-y-3 no-print">
-            <h2 class="text-base font-bold text-white">Como tirar o máximo de cada estrutura gerada</h2>
-            <p>Cada modelo gera um <strong class="text-slate-200">prompt estruturado</strong> com contexto, regras de saída, formato e critérios de qualidade para você colar diretamente em qualquer modelo de IA, além de um <strong class="text-slate-200">passo a passo prático</strong> para aplicar sem perder tempo.</p>
-        </article>
-
     </main>
 
-    <footer class="border-t border-slate-800 text-slate-500 text-xs py-6 mt-12 no-print">
-        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between gap-4">
-            <span>StudioPrompts — Utilitário automático de geração de estruturas.</span>
-            <span>Processamento local no navegador • Sem coleta de dados pessoais.</span>
-        </div>
-    </footer>
-
     <script>
-        function gerarEstrutura() {
-            const tipo = document.getElementById('tipo-estrutura').value;
-            const tema = (document.getElementById('campo-tema').value || 'Gestão e produtividade').trim();
-            const publico = (document.getElementById('campo-publico').value || 'Público geral interessado no assunto').trim();
-            const objetivo = (document.getElementById('campo-objetivo').value || 'Gerar clareza e ação prática').trim();
+        const STORAGE_KEY = 'brandflow_ia_historico_v1';
+        let logoImg = null;
+        let logoDataUrl = '';
 
-            let bloco = '';
+        const elLogo = document.getElementById('input-logo');
+        const elPrimaria = document.getElementById('cor-primaria');
+        const elDestaque = document.getElementById('cor-destaque');
+        const elFormato = document.getElementById('formato-arte');
+        const elNome = document.getElementById('marca-nome');
+        const elHeadline = document.getElementById('marca-headline');
+        const elTema = document.getElementById('marca-tema');
+        const elArroba = document.getElementById('marca-arroba');
+        const elTom = document.getElementById('marca-tom');
+        const canvas = document.getElementById('canvas-arte');
+        const ctx = canvas.getContext('2d');
 
-            if (tipo === 'carrossel') {
-                bloco = `=== PROMPT PARA IA (CARROSSEL) ===
-Atue como um especialista em comunicação estratégica e conteúdo visual.
-Crie um carrossel de 7 slides sobre "${tema}" voltado para "${publico}".
-Objetivo central: "${objetivo}".
+        const FORMATOS = {
+            feed_4_5: { w: 1080, h: 1350, badge: '1080 × 1350 (4:5)', dica: 'Feed Instagram sem cortar na grade' },
+            story_9_16: { w: 1080, h: 1920, badge: '1080 × 1920 (9:16)', dica: 'Story / Reels vertical com margem segura' },
+            whats_quadrado: { w: 1080, h: 1080, badge: '1080 × 1080 (1:1)', dica: 'WhatsApp / Feed quadrado' },
+            whats_status: { w: 1080, h: 1920, badge: '1080 × 1920 (9:16)', dica: 'WhatsApp Status vertical' },
+            perfil_avatar: { w: 1080, h: 1080, badge: '1080 × 1080 (Avatar)', dica: 'Enquadramento central para foto de perfil' }
+        };
 
-Regras:
-- Slide 1 (Capa): título curto, direto e com promessa clara (máx. 8 palavras).
-- Slides 2 a 6: uma ideia principal por slide, linguagem simples, sem enrolação, exemplos práticos.
-- Slide 7 (Fechamento): resumo em 3 tópicos + chamada para salvar/compartilhar.
-- Ao final, entregue legenda curta, 5 hashtags relevantes e sugestão visual para cada slide.
+        elLogo.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                logoDataUrl = ev.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    logoImg = img;
+                    atualizarTudo();
+                };
+                img.src = logoDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
 
-=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
-[ ] Revisar se cada slide cabe sem apertar a fonte.
-[ ] Garantir contraste alto entre fundo e texto.
-[ ] Publicar e monitorar salvamentos nas primeiras 24h.`;
-            } else if (tipo === 'curto') {
-                bloco = `=== PROMPT PARA IA (VÍDEO CURTO) ===
-Atue como roteirista de vídeos curtos de alta retenção (até 45 segundos).
-Crie um roteiro sobre "${tema}" para "${publico}".
-Objetivo: "${objetivo}".
+        [elPrimaria, elDestaque, elFormato, elNome, elHeadline, elTema, elArroba, elTom].forEach(el => {
+            el.addEventListener('input', atualizarTudo);
+            el.addEventListener('change', atualizarTudo);
+        });
 
-Estrutura obrigatória:
-- 0s a 3s (Gancho): frase que quebra uma dúvida ou mito comum sobre ${tema}.
-- 3s a 25s (Desenvolvimento): 3 passos diretos e fáceis de entender.
-- 25s a 40s (Aplicação): exemplo rápido do dia a dia.
-- 40s a 45s (Encerramento): conclusão objetiva.
+        document.getElementById('input-importar-json').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const dados = JSON.parse(ev.target.result);
+                    if (Array.isArray(dados)) {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+                        renderHistorico();
+                        document.getElementById('status-acao').innerText = 'Histórico importado com sucesso!';
+                    }
+                } catch {
+                    alert('Arquivo JSON inválido.');
+                }
+            };
+            reader.readAsText(file);
+        });
 
-Entregue fala exata + indicação de ação/corte na tela.
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let currentY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (context.measureText(testLine).width > maxWidth && n > 0) {
+                    context.fillText(line.trim(), x, currentY);
+                    line = words[n] + ' ';
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line.trim(), x, currentY);
+            return currentY;
+        }
 
-=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
-[ ] Falar o gancho nos primeiros 2 segundos sem introduções longas.
-[ ] Cortar pausas mortas e repetições.`;
-            } else if (tipo === 'processo') {
-                bloco = `=== PROMPT PARA IA (OTIMIZAÇÃO DE PROCESSO) ===
-Atue como analista de processos e melhoria contínua.
-Analise o fluxo de "${tema}" aplicado a "${publico}", com foco em "${objetivo}".
+        function desenharCanvas() {
+            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
+            document.getElementById('info-formato-badge').innerText = fmtObj.badge;
+            document.getElementById('dica-enquadramento').innerText = fmtObj.dica;
 
-Estruture a resposta em:
-1. Etapas críticas e possíveis gargalos.
-2. Padronização recomendada (entrada, execução, saída e conferência).
-3. Indicadores simples para acompanhar semanalmente.
-4. Plano de teste rápido de 1 semana para validar ganhos.
+            canvas.width = fmtObj.w;
+            canvas.height = fmtObj.h;
 
-=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
-[ ] Mapear onde ocorre espera, retrabalho ou falta de padrão.
-[ ] Definir um responsável e uma métrica única por etapa.`;
-            } else {
-                bloco = `=== PROMPT PARA IA (PLANO DE 7 DIAS) ===
-Atue como estrategista de execução prática.
-Monte um plano de 7 dias focado em "${tema}" para "${publico}".
-Objetivo: "${objetivo}".
+            const primaria = elPrimaria.value;
+            const destaque = elDestaque.value;
+            const nome = (elNome.value || 'Sua Marca').trim();
+            const headline = (elHeadline.value || 'Sua mensagem principal').trim();
+            const tema = (elTema.value || '').trim();
+            const arroba = (elArroba.value || '@suamarca').trim();
 
-Regras:
-- Cada dia deve ter 1 tarefa principal clara (tempo estimado de 30 a 60 min).
-- Priorize ações de alto impacto e baixa complexidade.
-- No Dia 7, inclua revisão de resultados e próximo ciclo.
+            document.getElementById('hex-primaria').innerText = primaria.toUpperCase();
+            document.getElementById('hex-destaque').innerText = destaque.toUpperCase();
 
-=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
-[ ] Executar a tarefa do dia antes de criar tarefas extras.
-[ ] Registrar o que funcionou e o que travou.`;
+            const W = canvas.width;
+            const H = canvas.height;
+            const isVertical = H > W;
+            const isAvatar = elFormato.value === 'perfil_avatar';
+            const pad = Math.round(W * (isVertical ? 0.10 : 0.08));
+
+            // Fundo
+            ctx.fillStyle = primaria;
+            ctx.fillRect(0, 0, W, H);
+
+            // Faixa superior
+            ctx.fillStyle = destaque;
+            ctx.fillRect(0, 0, W, isAvatar ? 28 : 18);
+
+            if (isAvatar) {
+                // Layout focado em foto de perfil centralizada
+                ctx.textAlign = 'center';
+                let yAvatar = H * 0.24;
+
+                if (logoImg) {
+                    const size = 260;
+                    const ratio = Math.min(size / logoImg.width, size / logoImg.height);
+                    const lw = logoImg.width * ratio;
+                    const lh = logoImg.height * ratio;
+                    ctx.drawImage(logoImg, (W - lw) / 2, yAvatar, lw, lh);
+                    yAvatar += lh + 50;
+                } else {
+                    ctx.fillStyle = destaque;
+                    ctx.beginPath();
+                    ctx.arc(W / 2, yAvatar + 95, 95, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = primaria;
+                    ctx.font = 'bold 64px sans-serif';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(nome.substring(0, 2).toUpperCase(), W / 2, yAvatar + 95);
+                    yAvatar += 235;
+                }
+
+                ctx.textBaseline = 'top';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 54px sans-serif';
+                ctx.fillText(nome, W / 2, yAvatar);
+
+                ctx.fillStyle = destaque;
+                ctx.font = '600 30px sans-serif';
+                ctx.fillText(arroba, W / 2, yAvatar + 72);
+                ctx.textAlign = 'left';
+                return;
             }
 
-            const finalTexto = `${bloco}\n\n--------------------------------------------------\nGerado em: ${new Date().toLocaleString('pt-BR')}`;
-            document.getElementById('saida-texto').innerText = finalTexto;
-            document.getElementById('status-geracao').innerText = 'Estrutura gerada com sucesso.';
+            let cursorY = pad + (isVertical ? 95 : 25);
+
+            if (logoImg) {
+                const ratio = Math.min(280 / logoImg.width, 130 / logoImg.height);
+                const lw = logoImg.width * ratio;
+                const lh = logoImg.height * ratio;
+                ctx.drawImage(logoImg, pad, cursorY, lw, lh);
+                cursorY += lh + 48;
+            } else {
+                ctx.fillStyle = destaque;
+                ctx.beginPath();
+                ctx.roundRect(pad, cursorY, 92, 92, 18);
+                ctx.fill();
+
+                ctx.fillStyle = primaria;
+                ctx.font = 'bold 40px sans-serif';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(nome.substring(0, 2).toUpperCase(), pad + 18, cursorY + 46);
+                cursorY += 130;
+            }
+
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = destaque;
+            ctx.font = 'bold 30px sans-serif';
+            ctx.fillText((tema ? `${nome} • ${tema}` : nome).toUpperCase(), pad, cursorY);
+            cursorY += 56;
+
+            ctx.fillStyle = destaque;
+            ctx.fillRect(pad, cursorY, 110, 6);
+            cursorY += 42;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${isVertical ? 58 : 54}px sans-serif`;
+            wrapText(ctx, headline, pad, cursorY, W - (pad * 2), isVertical ? 76 : 70);
+
+            const footerY = H - pad - (isVertical ? 95 : 35);
+            ctx.fillStyle = 'rgba(255,255,255,0.16)';
+            ctx.fillRect(pad, footerY - 24, W - (pad * 2), 2);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 28px sans-serif';
+            ctx.fillText(arroba, pad, footerY);
+
+            ctx.fillStyle = destaque;
+            ctx.font = 'bold 24px sans-serif';
+            const label = fmtObj.badge;
+            ctx.fillText(label, W - pad - ctx.measureText(label).width, footerY);
         }
 
-        function copiarSaida() {
-            const texto = document.getElementById('saida-texto').innerText;
-            navigator.clipboard.writeText(texto).then(() => {
-                document.getElementById('status-geracao').innerText = 'Copiado para a área de transferência.';
-            });
+        function gerarPrompt() {
+            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
+            const nome = (elNome.value || 'Sua Marca').trim();
+            const headline = (elHeadline.value || 'Mensagem principal').trim();
+            const tema = (elTema.value || 'Conteúdo da marca').trim();
+            const arroba = (elArroba.value || '@suamarca').trim();
+            const tom = elTom.value;
+            const pHex = elPrimaria.value.toUpperCase();
+            const dHex = elDestaque.value.toUpperCase();
+
+            const prompt = `=== PROMPT DE MARKETING — ${nome.toUpperCase()} ===
+Marca: ${nome} (${arroba})
+Formato alvo: ${fmtObj.dica} [${fmtObj.badge}]
+Tema da postagem: ${tema}
+Mensagem central: "${headline}"
+Tom de voz: ${tom}
+Paleta de referência: Fundo ${pHex} | Destaque ${dHex}
+
+Crie:
+1. Legenda completa para a publicação no tom "${tom}", com gancho inicial forte e chamada para ação coerente com ${arroba}.
+2. Sugestão de textos curtos para os slides ou frames complementares (se aplicável).
+3. 5 hashtags relevantes ao tema "${tema}".`;
+
+            document.getElementById('saida-prompt').innerText = prompt;
+            return prompt;
         }
 
-        function baixarTxt() {
-            const texto = document.getElementById('saida-texto').innerText;
-            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+        function atualizarTudo() {
+            desenharCanvas();
+            gerarPrompt();
+        }
+
+        function getHistorico() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch {
+                return [];
+            }
+        }
+
+        function setHistorico(lista) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            renderHistorico();
+        }
+
+        function registrarNoHistorico(origem = 'Salvo') {
+            const fmtObj = FORMATOS[elFormato.value] || FORMATOS.feed_4_5;
+            const item = {
+                id: Date.now(),
+                data: new Date().toLocaleString('pt-BR'),
+                origem,
+                formatoKey: elFormato.value,
+                formatoLabel: fmtObj.badge,
+                nome: (elNome.value || 'Sua Marca').trim(),
+                headline: (elHeadline.value || '').trim(),
+                tema: (elTema.value || '').trim(),
+                arroba: (elArroba.value || '@suamarca').trim(),
+                tom: elTom.value,
+                corPrimaria: elPrimaria.value,
+                corDestaque: elDestaque.value,
+                logoDataUrl,
+                prompt: gerarPrompt(),
+                previewPng: canvas.toDataURL('image/png')
+            };
+
+            const lista = getHistorico();
+            lista.unshift(item);
+            // Limita a 30 itens para manter leveza no navegador
+            if (lista.length > 30) lista.length = 30;
+            setHistorico(lista);
+            document.getElementById('status-acao').innerText = `${origem} em ${new Date().toLocaleTimeString('pt-BR')}.`;
+        }
+
+        function salvarEbaixarPNG() {
+            atualizarTudo();
+            const link = document.createElement('a');
+            const slug = (elNome.value || 'arte').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            link.download = `${slug}-${elFormato.value}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            registrarNoHistorico('PNG baixado + salvo');
+        }
+
+        function carregarItemHistorico(id) {
+            const item = getHistorico().find(x => x.id === id);
+            if (!item) return;
+
+            elFormato.value = item.formatoKey || 'feed_4_5';
+            elNome.value = item.nome || '';
+            elHeadline.value = item.headline || '';
+            elTema.value = item.tema || '';
+            elArroba.value = item.arroba || '';
+            elTom.value = item.tom || 'Profissional e direto';
+            elPrimaria.value = item.corPrimaria || '#0f172a';
+            elDestaque.value = item.corDestaque || '#10b981';
+
+            if (item.logoDataUrl) {
+                logoDataUrl = item.logoDataUrl;
+                const img = new Image();
+                img.onload = () => {
+                    logoImg = img;
+                    atualizarTudo();
+                };
+                img.src = logoDataUrl;
+            } else {
+                logoImg = null;
+                logoDataUrl = '';
+                atualizarTudo();
+            }
+            document.getElementById('status-acao').innerText = `Item de ${item.data} carregado na tela.`;
+        }
+
+        function excluirItemHistorico(id) {
+            const nova = getHistorico().filter(x => x.id !== id);
+            setHistorico(nova);
+        }
+
+        function limparHistorico() {
+            if (!confirm('Apagar todo o histórico salvo neste navegador?')) return;
+            setHistorico([]);
+        }
+
+        function exportarHistoricoJSON() {
+            const blob = new Blob([JSON.stringify(getHistorico(), null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'estrutura-gerada.txt';
+            a.download = 'historico-brandflow.json';
             a.click();
             URL.revokeObjectURL(url);
         }
+
+        function renderHistorico() {
+            const lista = getHistorico();
+            const container = document.getElementById('lista-historico');
+            document.getElementById('contador-historico').innerText = `${lista.length} ${lista.length === 1 ? 'item' : 'itens'}`;
+
+            if (!lista.length) {
+                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-10">Nenhuma criação salva ainda. Clique em "Baixar PNG + Salvar" ou "+ Histórico".</p>';
+                return;
+            }
+
+            container.innerHTML = lista.map(item => `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex gap-3 items-start">
+                    <img src="${item.previewPng}" alt="Prévia" class="w-14 h-16 object-cover rounded-lg border border-slate-800 shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-white truncate">${item.nome}</span>
+                            <span class="text-[10px] text-emerald-400 font-semibold shrink-0">${item.formatoLabel}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${item.headline || item.tema || 'Criação salva'}</p>
+                        <p class="text-[10px] text-slate-500 mt-1">${item.data} • ${item.origem}</p>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="carregarItemHistorico(${item.id})" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700 cursor-pointer">
+                                Reabrir
+                            </button>
+                            <button onclick="excluirItemHistorico(${item.id})" class="text-[11px] text-rose-400 hover:text-rose-300 px-2 py-1 cursor-pointer">
+                                Excluir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copiarPrompt() {
+            const texto = document.getElementById('saida-prompt').innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                document.getElementById('status-acao').innerText = 'Prompt copiado para a área de transferência.';
+            });
+        }
+
+        atualizarTudo();
+        renderHistorico();
     </script>
 </body>
 </html>
