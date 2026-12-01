@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Estruturas e Prompts Prontos — Automação Rápida</title>
+    <meta name="description" content="Gere estruturas prontas, prompts detalhados e planos de execução em segundos para conteúdo, produtividade e processos.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+        }
+        .ad-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+    <!-- Topo -->
+    <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20 no-print">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-emerald-400 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm">AUTO</span>
+                <span class="font-bold text-lg tracking-tight">Studio<span class="text-emerald-400">Prompts</span></span>
+            </div>
+            <span class="text-xs text-slate-400 hidden sm:inline">Geração instantânea • Sem cadastro • 100% no navegador</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- Bloco AdSense / Patrocinador Topo -->
+        <div class="ad-box w-full h-24 rounded-xl mb-8 no-print">
+            <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (TOPO) -->
+            Espaço de Anúncio Automático (Topo)
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Coluna Esquerda: Configuração (5 colunas) -->
+            <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 no-print">
+                <div>
+                    <h1 class="text-xl font-bold text-white">Gerador de Estruturas Prontas</h1>
+                    <p class="text-xs text-slate-400 mt-1">Preencha os campos e gere um prompt completo + roteiro de execução.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tipo de Estrutura</label>
+                    <select id="tipo-estrutura" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                        <option value="carrossel">Carrossel Educativo / Autoridade (Instagram)</option>
+                        <option value="curto">Roteiro de Vídeo Curto (Reels / TikTok / Shorts)</option>
+                        <option value="processo">Diagnóstico e Otimização de Processo/Rotina</option>
+                        <option value="plano7">Plano de Execução Automática (7 Dias)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Tema / Nicho / Operação</label>
+                    <input type="text" id="campo-tema" placeholder="Ex: Controle de estoque, finanças pessoais, direito..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Público-Alvo</label>
+                    <input type="text" id="campo-publico" placeholder="Ex: Pequenos empresários, iniciantes, gestores..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Objetivo Principal</label>
+                    <input type="text" id="campo-objetivo" placeholder="Ex: Gerar salvamentos, reduzir gargalos, clareza..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none">
+                </div>
+
+                <button onclick="gerarEstrutura()" class="w-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold py-3 px-5 rounded-xl transition cursor-pointer shadow-lg shadow-emerald-400/10">
+                    Gerar Estrutura Agora
+                </button>
+            </section>
+
+            <!-- Coluna Direita: Resultado (7 colunas) -->
+            <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Saída Gerada</h2>
+                            <p id="status-geracao" class="text-xs text-slate-400">Pronto para gerar.</p>
+                        </div>
+                        <div class="flex gap-2 no-print">
+                            <button onclick="copiarSaida()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+                                Copiar Tudo
+                            </button>
+                            <button onclick="baixarTxt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+                                Baixar .TXT
+                            </button>
+                            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg border border-slate-700 transition cursor-pointer">
+                                Imprimir/PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <pre id="saida-texto" class="whitespace-pre-wrap text-sm text-slate-200 bg-slate-950 border border-slate-800 rounded-xl p-4 min-h-[320px] leading-relaxed font-mono">Clique em "Gerar Estrutura Agora" para montar seu prompt completo e roteiro de execução.</pre>
+                </div>
+
+                <!-- Bloco AdSense / Recomendação Abaixo da Saída -->
+                <div class="ad-box w-full h-24 rounded-xl mt-6 no-print">
+                    <!-- COLE AQUI SEU CÓDIGO DO GOOGLE ADSENSE (MEIO / RESULTADO) -->
+                    Espaço de Anúncio Automático (Resultado)
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Seção SEO / Como Usar -->
+        <article class="mt-10 bg-slate-900 border border-slate-800 rounded-2xl p-6 text-sm text-slate-400 space-y-3 no-print">
+            <h2 class="text-base font-bold text-white">Como tirar o máximo de cada estrutura gerada</h2>
+            <p>Cada modelo gera um <strong class="text-slate-200">prompt estruturado</strong> com contexto, regras de saída, formato e critérios de qualidade para você colar diretamente em qualquer modelo de IA, além de um <strong class="text-slate-200">passo a passo prático</strong> para aplicar sem perder tempo.</p>
+        </article>
+
+    </main>
+
+    <footer class="border-t border-slate-800 text-slate-500 text-xs py-6 mt-12 no-print">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row justify-between gap-4">
+            <span>StudioPrompts — Utilitário automático de geração de estruturas.</span>
+            <span>Processamento local no navegador • Sem coleta de dados pessoais.</span>
+        </div>
+    </footer>
+
+    <script>
+        function gerarEstrutura() {
+            const tipo = document.getElementById('tipo-estrutura').value;
+            const tema = (document.getElementById('campo-tema').value || 'Gestão e produtividade').trim();
+            const publico = (document.getElementById('campo-publico').value || 'Público geral interessado no assunto').trim();
+            const objetivo = (document.getElementById('campo-objetivo').value || 'Gerar clareza e ação prática').trim();
+
+            let bloco = '';
+
+            if (tipo === 'carrossel') {
+                bloco = `=== PROMPT PARA IA (CARROSSEL) ===
+Atue como um especialista em comunicação estratégica e conteúdo visual.
+Crie um carrossel de 7 slides sobre "${tema}" voltado para "${publico}".
+Objetivo central: "${objetivo}".
+
+Regras:
+- Slide 1 (Capa): título curto, direto e com promessa clara (máx. 8 palavras).
+- Slides 2 a 6: uma ideia principal por slide, linguagem simples, sem enrolação, exemplos práticos.
+- Slide 7 (Fechamento): resumo em 3 tópicos + chamada para salvar/compartilhar.
+- Ao final, entregue legenda curta, 5 hashtags relevantes e sugestão visual para cada slide.
+
+=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
+[ ] Revisar se cada slide cabe sem apertar a fonte.
+[ ] Garantir contraste alto entre fundo e texto.
+[ ] Publicar e monitorar salvamentos nas primeiras 24h.`;
+            } else if (tipo === 'curto') {
+                bloco = `=== PROMPT PARA IA (VÍDEO CURTO) ===
+Atue como roteirista de vídeos curtos de alta retenção (até 45 segundos).
+Crie um roteiro sobre "${tema}" para "${publico}".
+Objetivo: "${objetivo}".
+
+Estrutura obrigatória:
+- 0s a 3s (Gancho): frase que quebra uma dúvida ou mito comum sobre ${tema}.
+- 3s a 25s (Desenvolvimento): 3 passos diretos e fáceis de entender.
+- 25s a 40s (Aplicação): exemplo rápido do dia a dia.
+- 40s a 45s (Encerramento): conclusão objetiva.
+
+Entregue fala exata + indicação de ação/corte na tela.
+
+=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
+[ ] Falar o gancho nos primeiros 2 segundos sem introduções longas.
+[ ] Cortar pausas mortas e repetições.`;
+            } else if (tipo === 'processo') {
+                bloco = `=== PROMPT PARA IA (OTIMIZAÇÃO DE PROCESSO) ===
+Atue como analista de processos e melhoria contínua.
+Analise o fluxo de "${tema}" aplicado a "${publico}", com foco em "${objetivo}".
+
+Estruture a resposta em:
+1. Etapas críticas e possíveis gargalos.
+2. Padronização recomendada (entrada, execução, saída e conferência).
+3. Indicadores simples para acompanhar semanalmente.
+4. Plano de teste rápido de 1 semana para validar ganhos.
+
+=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
+[ ] Mapear onde ocorre espera, retrabalho ou falta de padrão.
+[ ] Definir um responsável e uma métrica única por etapa.`;
+            } else {
+                bloco = `=== PROMPT PARA IA (PLANO DE 7 DIAS) ===
+Atue como estrategista de execução prática.
+Monte um plano de 7 dias focado em "${tema}" para "${publico}".
+Objetivo: "${objetivo}".
+
+Regras:
+- Cada dia deve ter 1 tarefa principal clara (tempo estimado de 30 a 60 min).
+- Priorize ações de alto impacto e baixa complexidade.
+- No Dia 7, inclua revisão de resultados e próximo ciclo.
+
+=== CHECKLIST RÁPIDO DE EXECUÇÃO ===
+[ ] Executar a tarefa do dia antes de criar tarefas extras.
+[ ] Registrar o que funcionou e o que travou.`;
+            }
+
+            const finalTexto = `${bloco}\n\n--------------------------------------------------\nGerado em: ${new Date().toLocaleString('pt-BR')}`;
+            document.getElementById('saida-texto').innerText = finalTexto;
+            document.getElementById('status-geracao').innerText = 'Estrutura gerada com sucesso.';
+        }
+
+        function copiarSaida() {
+            const texto = document.getElementById('saida-texto').innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                document.getElementById('status-geracao').innerText = 'Copiado para a área de transferência.';
+            });
+        }
+
+        function baixarTxt() {
+            const texto = document.getElementById('saida-texto').innerText;
+            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'estrutura-gerada.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
